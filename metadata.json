@@ -1,5 +1,5 @@
 {
   "name": "Siphon — Pre-seed pitch",
-  "description": "Siphon is the Naira-native AI workspace and terminal coding agent for Africa. Pre-seed pitch and product overview.",
+  "description": "One Naira workspace for every frontier AI model. Pay in Naira with Paystack, switch between Claude, GPT, and DeepSeek in one place, and code from your terminal with @usesiphon/cli.",
   "requestFramePermissions": []
 }
