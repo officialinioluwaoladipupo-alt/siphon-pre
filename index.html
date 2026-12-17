@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Siphon — Pre-seed pitch</title>
+  <meta name="description" content="Siphon is the Naira-native AI workspace and terminal coding agent for Africa. Pre-seed pitch and product overview.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Siphon">
+  <meta property="og:title" content="Siphon — Pre-seed pitch">
+  <meta property="og:description" content="Siphon is the Naira-native AI workspace and terminal coding agent for Africa. Pre-seed pitch and product overview.">
+  <meta property="og:url" content="https://usesiphon.dev/">
+  <meta property="og:image" content="https://usesiphon.dev/04_Social/og-image-1200x630.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Siphon — the Naira-native AI workspace and terminal coding agent for Africa">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Siphon — Pre-seed pitch">
+  <meta name="twitter:description" content="Siphon is the Naira-native AI workspace and terminal coding agent for Africa. Pre-seed pitch and product overview.">
+  <meta name="twitter:image" content="https://usesiphon.dev/04_Social/og-image-1200x630.png">
+  <meta name="twitter:image:alt" content="Siphon — the Naira-native AI workspace and terminal coding agent for Africa">
+  <link rel="icon" href="03_Favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="03_Favicon/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="03_Favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="06_Fonts/fonts.css">
+  <link rel="stylesheet" href="08_Design_System/tokens.css">
+  <link rel="stylesheet" href="08_Design_System/base.css">
+  <link rel="stylesheet" href="08_Design_System/motion.css">
+  <link rel="stylesheet" href="08_Design_System/components.css">
+  <style>
+    /* Pitch page layout only. Tokens and components come from 08_Design_System. */
+
+    .pt-skip {
+      position: absolute;
+      left: var(--sp-space-4);
+      top: -4rem;
+      z-index: calc(var(--sp-z-tooltip) + 1);
+      padding: var(--sp-space-3) var(--sp-space-5);
+      border-radius: var(--sp-radius-full);
+      background: var(--sp-primary);
+      color: var(--sp-primary-fg);
+      font-size: var(--sp-text-caption);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .pt-skip:focus { top: var(--sp-space-3); }
+
+    /* Theme-aware mark swap: black artwork inverts on dark surfaces. */
+    .pt-theme-mark { filter: none; }
+    .pt-inverse-mark { filter: invert(1); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .pt-theme-mark { filter: invert(1); }
+      :root:not([data-theme="light"]) .pt-inverse-mark { filter: invert(0); }
+    }
+    :root[data-theme="dark"] .pt-theme-mark { filter: invert(1); }
+    :root[data-theme="dark"] .pt-inverse-mark { filter: invert(0); }
+
+    .pt-header {
+      position: sticky;
+      top: 0;
+      z-index: var(--sp-z-sticky);
+      border-bottom: 1px solid var(--sp-border);
+      background: color-mix(in srgb, var(--sp-bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .pt-header__inner {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-space-4);
+      min-height: 4rem;
+    }
+    .pt-logo { display: inline-flex; flex: none; text-decoration: none; }
+    .pt-logo img { width: auto; height: 1.875rem; }
+    .pt-nav { display: flex; gap: var(--sp-space-1); margin-left: auto; }
+    .pt-nav a {
+      padding: var(--sp-space-2) var(--sp-space-3);
+      border-radius: var(--sp-radius-full);
+      color: var(--sp-text-secondary);
+      font-size: var(--sp-text-caption);
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color var(--sp-duration-fast) var(--sp-ease-out), color var(--sp-duration-fast) var(--sp-ease-out);
+    }
+    .pt-nav a:hover { background: var(--sp-surface-subtle); color: var(--sp-text); }
+    .pt-header .sp-btn { flex: none; }
+    @media (max-width: 1023px) {
+      .pt-nav { display: none; }
+      .pt-header .sp-btn { margin-left: auto; }
+    }
+
+    .pt-hero { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 6vw, 5rem); }
+    .pt-hero__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+    @media (max-width: 899px) { .pt-hero__inner { grid-template-columns: 1fr; } }
+    .pt-hero__title {
+      margin: var(--sp-space-4) 0 var(--sp-space-5);
+      font-size: clamp(2.25rem, 4.5vw + 0.75rem, 3.5rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+    }
+    .pt-hero__lead {
+      margin-bottom: var(--sp-space-6);
+      color: var(--sp-text-secondary);
+      font-size: var(--sp-text-subheading);
+      line-height: 1.5;
+      max-width: 40rem;
+    }
+    .pt-hero__status { margin-bottom: var(--sp-space-6); max-width: 40rem; }
+    .pt-actions { display: flex; flex-wrap: wrap; gap: var(--sp-space-3); }
+    .pt-hero__panel {
+      display: grid;
+      gap: var(--sp-space-5);
+      padding: clamp(1.75rem, 4vw, 2.5rem);
+      border-radius: var(--sp-radius-2xl);
+    }
+    .pt-hero__panel img, .pt-hero__mark { width: min(11rem, 55%); height: auto; justify-self: start; }
+    .pt-hero__mark { overflow: visible; }
+    .pt-hero__mark .sp-still { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .pt-hero__mark .sp-anim { display: none; }
+      .pt-hero__mark .sp-still { display: inline; }
+    }
+
+    /* Scroll reveal: only active when the page adds .pt-motion and motion is allowed. */
+    @media (prefers-reduced-motion: no-preference) {
+      html.pt-motion [data-reveal] {
+        opacity: 0;
+        transform: translateY(1rem);
+        transition:
+          opacity var(--sp-duration-slower) var(--sp-ease-out),
+          transform var(--sp-duration-slower) var(--sp-ease-out);
+        transition-delay: var(--pt-reveal-delay, 0ms);
+      }
+      html.pt-motion [data-reveal].is-visible {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    .pt-snapshot { display: grid; gap: var(--sp-space-1); margin: 0; }
+    .pt-snapshot div {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--sp-space-1) var(--sp-space-4);
+      padding-block: var(--sp-space-2);
+      border-bottom: 1px solid var(--sp-border);
+      font-size: var(--sp-text-caption);
+      line-height: var(--sp-leading-caption);
+    }
+    .pt-snapshot div:last-child { border-bottom: 0; }
+    .pt-snapshot dt { color: var(--sp-text-tertiary); }
+    .pt-snapshot dd { margin: 0; text-align: right; }
+
+    .pt-section {
+      padding-block: clamp(3rem, 6vw, 5rem);
+      border-top: 1px solid var(--sp-border);
+      scroll-margin-top: 5rem;
+    }
+    .pt-section__head {
+      display: grid;
+      gap: var(--sp-space-3);
+      max-width: 46rem;
+      margin-bottom: var(--sp-space-8);
+    }
+    .pt-section__head p { color: var(--sp-text-secondary); }
+
+    .pt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: var(--sp-space-4);
+    }
+    .pt-grid--3 {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    }
+    .pt-card p { margin-bottom: 0; }
+    .pt-card__num {
+      margin: 0 0 var(--sp-space-2);
+      color: var(--sp-text-tertiary);
+      font-size: var(--sp-text-caption);
+      font-weight: 500;
+      letter-spacing: var(--sp-tracking-caps);
+    }
+
+    .pt-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--sp-border);
+      border-radius: var(--sp-radius-xl);
+      background: var(--sp-surface);
+      margin-bottom: var(--sp-space-4);
+    }
+    .pt-table { width: 100%; border-collapse: collapse; }
+    .pt-table th {
+      padding: var(--sp-space-3) var(--sp-space-5);
+      border-bottom: 1px solid var(--sp-border);
+      background: var(--sp-surface-subtle);
+      color: var(--sp-text-tertiary);
+      font-size: var(--sp-text-caption);
+      font-weight: 500;
+      letter-spacing: var(--sp-tracking-caps);
+      text-transform: uppercase;
+      text-align: left;
+    }
+    .pt-table td {
+      padding: var(--sp-space-4) var(--sp-space-5);
+      border-bottom: 1px solid var(--sp-border);
+      vertical-align: top;
+    }
+    .pt-table tr:last-child td { border-bottom: 0; }
+    .pt-table td:nth-child(2),
+    .pt-table td:nth-child(3) { white-space: nowrap; }
+    .pt-table td:last-child { color: var(--sp-text-secondary); }
+    @media (max-width: 640px) {
+      .pt-table-wrap { overflow-x: visible; }
+      .pt-table thead { display: none; }
+      .pt-table, .pt-table tbody, .pt-table tr, .pt-table td { display: block; width: 100%; }
+      .pt-table tr { padding: var(--sp-space-4) var(--sp-space-5); border-bottom: 1px solid var(--sp-border); }
+      .pt-table tr:last-child { border-bottom: 0; }
+      .pt-table td { padding: 0; border: 0; }
+      .pt-table td + td { margin-top: var(--sp-space-1); }
+      .pt-table td::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--sp-text-tertiary);
+        font-size: var(--sp-text-caption);
+        letter-spacing: var(--sp-tracking-caps);
+        text-transform: uppercase;
+      }
+      .pt-table td:first-child { margin-bottom: var(--sp-space-2); font-size: var(--sp-text-subheading); font-weight: 600; }
+      .pt-table td:first-child::before { display: none; }
+      .pt-table td:nth-child(2), .pt-table td:nth-child(3) { white-space: normal; }
+    }
+
+    .pt-kv { display: grid; gap: 0; margin: 0; border: 1px solid var(--sp-border); border-radius: var(--sp-radius-xl); background: var(--sp-surface); overflow: hidden; }
+    .pt-kv div {
+      display: grid;
+      grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+      gap: var(--sp-space-2) var(--sp-space-6);
+      padding: var(--sp-space-4) var(--sp-space-5);
+      border-bottom: 1px solid var(--sp-border);
+    }
+    .pt-kv div:last-child { border-bottom: 0; }
+    .pt-kv dt { color: var(--sp-text-secondary); font-weight: 600; }
+    .pt-kv dd { margin: 0; color: var(--sp-text); }
+    @media (max-width: 640px) {
+      .pt-kv div { grid-template-columns: 1fr; gap: var(--sp-space-1); }
+    }
+
+    .pt-note {
+      color: var(--sp-text-tertiary);
+      font-size: var(--sp-text-caption);
+      line-height: var(--sp-leading-caption);
+      max-width: 46rem;
+    }
+    .pt-stack { display: grid; gap: var(--sp-space-4); }
+
+    .pt-contact {
+      display: grid;
+      gap: var(--sp-space-4);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      border-radius: var(--sp-radius-2xl);
+    }
+    .pt-contact__row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--sp-space-2) var(--sp-space-6);
+      padding-block: var(--sp-space-3);
+      border-bottom: 1px solid var(--sp-border);
+    }
+    .pt-contact__row:last-of-type { border-bottom: 0; }
+    .pt-contact__row span:first-child { color: var(--sp-text-tertiary); }
+    .pt-contact__row span:last-child { text-align: right; overflow-wrap: anywhere; }
+
+    .pt-footer { padding-block: var(--sp-space-10); border-top: 1px solid var(--sp-border); }
+    .pt-footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-space-4);
+      color: var(--sp-text-tertiary);
+      font-size: var(--sp-text-caption);
+      line-height: var(--sp-leading-caption);
+    }
+    .pt-footer img { width: auto; height: 1.875rem; }
+    .pt-footer p { margin: 0; color: inherit; }
+  </style>
+</head>
+<body>
+  <a class="pt-skip" href="#main">Skip to content</a>
+
+  <header class="pt-header">
+    <div class="sp-container pt-header__inner">
+      <a class="pt-logo" href="#top" aria-label="Siphon pitch home">
+        <img class="pt-theme-mark" src="01_Logo/SVG/siphon-lockup-horizontal-black.svg" alt="Siphon" width="842" height="248">
+      </a>
+      <nav class="pt-nav" aria-label="Pitch sections">
+        <a href="#problem">Problem</a>
+        <a href="#solution">Solution</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#model">Model</a>
+        <a href="#compliance">Compliance</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#ask">Ask</a>
+      </nav>
+      <a class="sp-btn sp-btn--primary sp-btn--sm" href="mailto:inioluwa@ivostudio.com.ng?subject=Siphon%20pitch%20deck%20request">Request deck</a>
+      <button class="sp-btn sp-btn--ghost sp-btn--sm sp-btn--icon" id="theme-toggle" type="button" aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5"/>
+          <path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pt-hero" id="top">
+      <div class="sp-container pt-hero__inner">
+        <div data-reveal>
+          <p class="sp-eyebrow sp-text-tertiary">PRE-SEED · LAGOS, NIGERIA · COMING SOON</p>
+          <h1 class="pt-hero__title">The Naira-native AI workspace and terminal coding agent for Africa.</h1>
+          <p class="pt-hero__lead">Siphon removes the dollar-card and $20/month subscription barrier so Nigerian developers, students, founders, and knowledge workers can pay in Naira via Paystack, switch across frontier AI models in one workspace, and code directly from the terminal with <code>@usesiphon/cli</code>.</p>
+          <div class="sp-alert pt-hero__status" role="status">
+            <svg class="sp-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg>
+            <div class="sp-alert__content">
+              <p class="sp-alert__title">Pre-launch status</p>
+              <p class="sp-alert__body">Website (<code>usesiphon.dev</code>) is currently in pre-launch development and not live yet.</p>
+            </div>
+          </div>
+          <div class="pt-actions">
+            <a class="sp-btn sp-btn--primary" href="mailto:inioluwa@ivostudio.com.ng?subject=Siphon%20pitch%20deck%20request">Request Pitch Deck</a>
+            <a class="sp-btn sp-btn--secondary" href="#pricing">See the numbers</a>
+          </div>
+        </div>
+        <aside class="sp-card sp-card--inverse pt-hero__panel" aria-label="Siphon at a glance" data-reveal>
+          <svg class="pt-hero__mark" viewBox="-41.30 -85.46 270 270" role="img" aria-label="Siphon gooey loader: three drops gather and spring into the mark">
+            <defs><filter id="pt-goo" filterUnits="userSpaceOnUse" x="-600" y="-600" width="1600" height="1600" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="14"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9"/></filter></defs>
+            <g class="sp-anim" filter="url(#pt-goo)" fill="currentColor"><circle cx="93.70" cy="49.54" r="24.42"><animate attributeName="cx" values="93.70;93.70;26.60;32.58;32.58;93.70;93.70" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/><animate attributeName="cy" values="49.54;49.54;28.89;30.73;30.73;49.54;49.54" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/><animate attributeName="r" values="24.42;24.42;34.84;33.91;33.91;24.42;24.42" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/></circle><circle cx="93.70" cy="49.54" r="24.13"><animate attributeName="cx" values="93.70;93.70;160.46;154.51;154.51;93.70;93.70" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/><animate attributeName="cy" values="49.54;49.54;28.77;30.62;30.62;49.54;49.54" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/><animate attributeName="r" values="24.13;24.13;34.43;33.51;33.51;24.13;24.13" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/></circle><circle cx="93.70" cy="49.54" r="28.56"><animate attributeName="cx" values="93.70;93.70;94.04;94.01;94.01;93.70;93.70" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/><animate attributeName="cy" values="49.54;49.54;90.97;87.28;87.28;49.54;49.54" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/><animate attributeName="r" values="28.56;28.56;40.76;39.67;39.67;28.56;28.56" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/></circle></g>
+            <g class="sp-still" filter="url(#pt-goo)" fill="currentColor"><circle cx="32.58" cy="30.73" r="33.91"/><circle cx="154.51" cy="30.62" r="33.51"/><circle cx="94.01" cy="87.28" r="39.67"/></g>
+          </svg>
+          <dl class="pt-snapshot">
+            <div><dt>Stage</dt><dd>Pre-seed</dd></div>
+            <div><dt>Location</dt><dd>Lagos, Nigeria</dd></div>
+            <div><dt>Platforms</dt><dd>Web · PWA · CLI</dd></div>
+            <div><dt>Payments</dt><dd>Paystack · Naira</dd></div>
+            <div><dt>Pricing</dt><dd>₦1,500–₦25,000</dd></div>
+            <div><dt>Website</dt><dd>In development</dd></div>
+          </dl>
+          <div class="sp-row" style="display: flex; flex-wrap: wrap; gap: var(--sp-space-2);">
+            <span class="sp-badge">Naira-native</span>
+            <span class="sp-badge">Pay-as-you-go</span>
+            <span class="sp-badge">Open-source CLI</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================== 1. PROBLEM ============================== -->
+    <section class="pt-section" id="problem">
+      <div class="sp-container">
+        <div class="pt-section__head" data-reveal>
+          <p class="sp-eyebrow sp-text-tertiary">01 · Problem</p>
+          <h2>Frontier AI is priced for Silicon Valley, not Lagos.</h2>
+          <p>Developers, founders, and students across Nigeria want access to models like Claude, GPT, and DeepSeek—but hit three hard walls:</p>
+        </div>
+        <div class="pt-grid pt-grid--3">
+          <article class="sp-card pt-card" data-reveal>
+            <p class="pt-card__num">01</p>
+            <h3 class="sp-card__title">Payment friction</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Most local Naira debit cards fail on foreign recurring USD subscriptions.</p>
+          </article>
+          <article class="sp-card pt-card" data-reveal>
+            <p class="pt-card__num">02</p>
+            <h3 class="sp-card__title">Fixed subscription waste</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Paying $20–$40/month per provider locks out users who only need burst usage across multiple models.</p>
+          </article>
+          <article class="sp-card pt-card" data-reveal>
+            <p class="pt-card__num">03</p>
+            <h3 class="sp-card__title">Fragmented workflows</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Switching between separate tabs for chat, PDF analysis, code generation, and terminal agents wastes time and multiplies costs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 2. SOLUTION ============================== -->
+    <section class="pt-section" id="solution">
+      <div class="sp-container">
+        <div class="pt-section__head" data-reveal>
+          <p class="sp-eyebrow sp-text-tertiary">02 · Solution</p>
+          <h2>One Naira workspace. Every frontier model. Zero monthly lock-in.</h2>
+          <p>Siphon bundles everything into a single pay-as-you-go platform accessible on web, mobile PWA, and terminal:</p>
+        </div>
+        <div class="pt-grid">
+          <article class="sp-card pt-card" data-reveal>
+            <h3 class="sp-card__title">Multi-Model Workspace</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Switch between everyday fast, pro coding, and flagship reasoning models inside a single thread.</p>
+          </article>
+          <article class="sp-card pt-card" data-reveal>
+            <h3 class="sp-card__title">Document &amp; Code Canvas</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Upload PDFs, DOCX, CSV, and images (with automatic 24-hour Cloudflare R2 expiry) and build in a split-screen code/document canvas.</p>
+          </article>
+          <article class="sp-card pt-card" data-reveal>
+            <h3 class="sp-card__title">Terminal Coding CLI (<code>@usesiphon/cli</code>)</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Open-source CLI authenticated via a Siphon account token, billing against the exact same Compute Unit balance.</p>
+          </article>
+          <article class="sp-card pt-card" data-reveal>
+            <h3 class="sp-card__title">Private Chat Mode</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Unstored, ephemeral sessions held strictly in browser memory with zero database persistence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 3. PRICING ============================== -->
+    <section class="pt-section" id="pricing">
+      <div class="sp-container">
+        <div class="pt-section__head" data-reveal>
+          <p class="sp-eyebrow sp-text-tertiary">03 · Naira Compute Packs &amp; Transparent Token Pricing</p>
+          <h2>Simple Naira packs. Full token transparency. Zero hidden FX.</h2>
+          <p>Users purchase fixed, closed-loop <strong>Naira-denominated Compute Packs</strong> via Paystack (<code>1 CU = ₦1</code>):</p>
+        </div>
+
+        <div class="pt-table-wrap" data-reveal>
+          <table class="pt-table">
+            <thead>
+              <tr>
+                <th scope="col">Pack Name</th>
+                <th scope="col">Price (NGN)</th>
+                <th scope="col">Compute Units Issued</th>
+                <th scope="col">Best For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Starter Pack</td>
+                <td data-label="Price (NGN)">₦1,500</td>
+                <td data-label="Compute Units Issued">1,500 CU</td>
+                <td data-label="Best For">Quick tasks, students, light everyday chat</td>
+              </tr>
+              <tr>
+                <td>Builder Pack</td>
+                <td data-label="Price (NGN)">₦3,000</td>
+                <td data-label="Compute Units Issued">3,000 CU</td>
+                <td data-label="Best For">Regular study, writing, and side-project coding</td>
+              </tr>
+              <tr>
+                <td>Pro Pack</td>
+                <td data-label="Price (NGN)">₦5,000</td>
+                <td data-label="Compute Units Issued">5,000 CU</td>
+                <td data-label="Best For">Active developers and daily workspace users</td>
+              </tr>
+              <tr>
+                <td>Growth Pack</td>
+                <td data-label="Price (NGN)">₦10,000</td>
+                <td data-label="Compute Units Issued">10,000 CU</td>
+                <td data-label="Best For">Heavy document analysis and multi-model coding</td>
+              </tr>
+              <tr>
+                <td>Scale Pack</td>
+                <td data-label="Price (NGN)">₦25,000</td>
+                <td data-label="Compute Units Issued">25,000 CU</td>
+                <td data-label="Best For">Teams, power users, and sustained CLI workflows</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pt-note">Every model selector displays the exact <strong>Compute Unit cost</strong> and <strong>approximate tokens per 1 CU</strong> before a user sends a turn—with an itemized usage log showing input, output, cached tokens, and CU deducted.</p>
+      </div>
+    </section>
+
+    <!-- ============================== 4. BUSINESS MODEL ============================== -->
+    <section class="pt-section" id="model">
+      <div class="sp-container">
+        <div class="pt-section__head" data-reveal>
+          <p class="sp-eyebrow sp-text-tertiary">04 · Business Model &amp; Unit Economics</p>
+          <h2>Prepaid software revenue with strong margins and zero credit risk.</h2>
+        </div>
+        <dl class="pt-kv" data-reveal>
+          <div>
+            <dt>Revenue Type</dt>
+            <dd>Closed-loop, prepaid software entitlements (deferred software revenue)</dd>
+          </div>
+          <div>
+            <dt>Payment Rail</dt>
+            <dd>Paystack PCI-DSS Level 1 hosted checkout (<code>T+1</code> NGN settlement, HMAC-SHA512 webhooks)</dd>
+          </div>
+          <div>
+            <dt>Target Unit Split</dt>
+            <dd><strong>60%</strong> Restock USD API float · <strong>8%</strong> Infra &amp; ops buffer · <strong>27%</strong> Net profit · <strong>5%</strong> Dispute/contingency reserve</dd>
+          </div>
+          <div>
+            <dt>Cost Controls</dt>
+            <dd>Atomic pre-flight credit holds, zero-balance hard stop, and 5-minute stale-hold expiration cron</dd>
+          </div>
+          <div>
+            <dt>Reserve Policy</dt>
+            <dd><strong>100% reserve coverage</strong> (USD cash + API balances + unsettled Paystack receivables ≥ unspent CU liability)</dd>
+          </div>
+        </dl>
+        <p class="pt-note" style="margin-top: var(--sp-space-4);">No customer debt. No subsidized usage. No unhedged USD balances shown to users.</p>
+      </div>
+    </section>
+
+    <!-- ============================== 5. COMPLIANCE ============================== -->
+    <section class="pt-section" id="compliance">
+      <div class="sp-container">
+        <div class="pt-section__head" data-reveal>
+          <p class="sp-eyebrow sp-text-tertiary">05 · Regulatory &amp; Compliance Posture (Day-1 Architecture)</p>
+          <h2>Engineered as a software merchant—not a bank or FX exchange.</h2>
+        </div>
+        <div class="pt-grid pt-grid--3">
+          <article class="sp-card pt-card" data-reveal>
+            <h3 class="sp-card__title">Closed-Loop Compute Packs</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Non-withdrawable, non-transferable, non-refundable (except verified technical failure), and redeemable solely for AI usage on Siphon's own surfaces (<code>usesiphon.dev</code> and <code>@usesiphon/cli</code>).</p>
+          </article>
+          <article class="sp-card pt-card" data-reveal>
+            <h3 class="sp-card__title">Naira-Only Customer Layer</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Customers see only <code>₦</code> and Compute Units—never USD balances or retail FX products. Siphon converts corporate revenue internally through authorised channels (Category 1 bank or CBN-authorised Category 2/3 FX dealer ahead of the February 28, 2027 transition deadline) strictly to pay upstream commercial API invoices.</p>
+          </article>
+          <article class="sp-card pt-card" data-reveal>
+            <h3 class="sp-card__title">Privacy &amp; Consumer Protection</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">NDPA 2023–aligned Privacy Policy (with 72-hour NDPC breach notification, cross-border AI inference disclosure, and Private Chat Mode), standalone Refund/Downtime Policy (24–48 hour acknowledgment window), and scrubbed gateway logs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 6. ARCHITECTURE ============================== -->
+    <section class="pt-section" id="architecture">
+      <div class="sp-container">
+        <div class="pt-section__head" data-reveal>
+          <p class="sp-eyebrow sp-text-tertiary">06 · Technical Architecture (Lean &amp; Edge-Native)</p>
+        </div>
+        <div class="pt-grid pt-grid--3">
+          <article class="sp-card pt-card" data-reveal>
+            <h3 class="sp-card__title">Frontend &amp; App</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Next.js 15 App Router, Vercel AI SDK, Mobile PWA</p>
+          </article>
+          <article class="sp-card pt-card" data-reveal>
+            <h3 class="sp-card__title">Billing &amp; Edge Gateway</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Cloudflare Workers, Cloudflare R2 (24-hour file expiry), Cron triggers</p>
+          </article>
+          <article class="sp-card pt-card" data-reveal>
+            <h3 class="sp-card__title">Database &amp; Ledger</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Neon Serverless PostgreSQL (double-entry accounting ledger, idempotent <code>payment_transactions</code>, atomic <code>usage_reservations</code>)</p>
+          </article>
+          <article class="sp-card pt-card" data-reveal>
+            <h3 class="sp-card__title">Rate Limiting &amp; Cache</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Upstash Redis</p>
+          </article>
+          <article class="sp-card pt-card" data-reveal>
+            <h3 class="sp-card__title">CLI</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;"><code>@usesiphon/cli</code> (Node/terminal coding agent sharing the same Compute Unit ledger)</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 7. ASK ============================== -->
+    <section class="pt-section" id="ask">
+      <div class="sp-container">
+        <div class="pt-section__head" data-reveal>
+          <p class="sp-eyebrow sp-text-tertiary">07 · The Ask &amp; Contact</p>
+          <h2>Backing Siphon's growth from MVP to Nigeria's default AI work layer.</h2>
+          <p>We are raising pre-seed capital to:</p>
+        </div>
+        <div class="pt-grid pt-grid--3">
+          <article class="sp-card pt-card" data-reveal>
+            <p class="pt-card__num">01</p>
+            <p class="sp-text">Expand our internal USD API float to enable instant Compute Pack fulfillment at scale without <code>T+1</code> settlement bottlenecks.</p>
+          </article>
+          <article class="sp-card pt-card" data-reveal>
+            <p class="pt-card__num">02</p>
+            <p class="sp-text">Finalize fintech legal &amp; compliance sign-off (written CBN/FCCPC/NDPA counsel review and live Paystack onboarding).</p>
+          </article>
+          <article class="sp-card pt-card" data-reveal>
+            <p class="pt-card__num">03</p>
+            <p class="sp-text">Accelerate developer &amp; campus distribution across Lagos, Abuja, and pan-African tech hubs.</p>
+          </article>
+        </div>
+
+        <div class="sp-card sp-card--inverse pt-contact" style="margin-top: var(--sp-space-6);" data-reveal>
+          <div>
+            <p class="sp-eyebrow sp-text-tertiary">Founder contact</p>
+            <p class="sp-text-subheading" style="margin-top: var(--sp-space-3);">Request the pitch deck</p>
+          </div>
+          <div class="pt-contact__row">
+            <span>Email</span>
+            <span><a href="mailto:inioluwa@ivostudio.com.ng?subject=Siphon%20pitch%20deck%20request">inioluwa@ivostudio.com.ng</a></span>
+          </div>
+          <div class="pt-contact__row">
+            <span>Website</span>
+            <span><code>usesiphon.dev</code> (not available yet — in development)</span>
+          </div>
+          <div class="pt-contact__row">
+            <span>Location</span>
+            <span>Lagos, Nigeria</span>
+          </div>
+          <div class="pt-actions">
+            <a class="sp-btn sp-btn--primary" href="mailto:inioluwa@ivostudio.com.ng?subject=Siphon%20pitch%20deck%20request">Request Pitch Deck</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pt-footer">
+    <div class="sp-container pt-footer__inner">
+      <img class="pt-theme-mark" src="01_Logo/SVG/siphon-lockup-horizontal-black.svg" alt="Siphon" width="842" height="248">
+      <p>Siphon · Pre-seed pitch · Lagos, Nigeria · <a href="design-system/">Design system</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var media = window.matchMedia('(prefers-color-scheme: dark)');
+      var toggle = document.getElementById('theme-toggle');
+
+      function isDark() {
+        var attr = root.getAttribute('data-theme');
+        return attr ? attr === 'dark' : media.matches;
+      }
+
+      toggle.addEventListener('click', function () {
+        root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+      });
+
+      // Scroll reveal. Elements stay visible without JS or with reduced motion.
+      var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+      if ('IntersectionObserver' in window && reveals.length) {
+        reveals.forEach(function (el) {
+          var group = Array.prototype.filter.call(el.parentNode.children, function (child) {
+            return child.hasAttribute && child.hasAttribute('data-reveal');
+          });
+          el.style.setProperty('--pt-reveal-delay', Math.min(group.indexOf(el), 5) * 70 + 'ms');
+        });
+        root.classList.add('pt-motion');
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+        reveals.forEach(function (el) { observer.observe(el); });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Siphon Design System · v1.0</title>
+  <meta name="description" content="Siphon design system: monochrome tokens, typography, motion and components built from the Siphon brand guidelines.">
+  <link rel="icon" href="../03_Favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../03_Favicon/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="../03_Favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="../06_Fonts/fonts.css">
+  <link rel="stylesheet" href="../08_Design_System/tokens.css">
+  <link rel="stylesheet" href="../08_Design_System/base.css">
+  <link rel="stylesheet" href="../08_Design_System/motion.css">
+  <link rel="stylesheet" href="../08_Design_System/components.css">
+  <style>
+    /* Documentation layout only. Product UI should use the token and component classes. */
+
+    .ds-skip {
+      position: absolute;
+      left: var(--sp-space-4);
+      top: -4rem;
+      z-index: calc(var(--sp-z-tooltip) + 1);
+      padding: var(--sp-space-3) var(--sp-space-5);
+      border-radius: var(--sp-radius-full);
+      background: var(--sp-primary);
+      color: var(--sp-primary-fg);
+      font-size: var(--sp-text-caption);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .ds-skip:focus { top: var(--sp-space-3); }
+
+    /* Theme-aware logo swap: black artwork inverts on dark surfaces. */
+    .ds-theme-mark { filter: none; }
+    .ds-inverse-mark { filter: invert(1); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .ds-theme-mark { filter: invert(1); }
+      :root:not([data-theme="light"]) .ds-inverse-mark { filter: invert(0); }
+    }
+    :root[data-theme="dark"] .ds-theme-mark { filter: invert(1); }
+    :root[data-theme="dark"] .ds-inverse-mark { filter: invert(0); }
+
+    .ds-header {
+      position: sticky;
+      top: 0;
+      z-index: var(--sp-z-sticky);
+      border-bottom: 1px solid var(--sp-border);
+      background: color-mix(in srgb, var(--sp-bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .ds-header__inner {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-space-4);
+      min-height: 4rem;
+    }
+    .ds-logo { display: inline-flex; flex: none; text-decoration: none; }
+    .ds-logo img { width: auto; height: 1.875rem; }
+    .ds-nav { display: flex; gap: var(--sp-space-1); margin-left: auto; }
+    .ds-nav a {
+      padding: var(--sp-space-2) var(--sp-space-3);
+      border-radius: var(--sp-radius-full);
+      color: var(--sp-text-secondary);
+      font-size: var(--sp-text-caption);
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color var(--sp-duration-fast) var(--sp-ease-out), color var(--sp-duration-fast) var(--sp-ease-out);
+    }
+    .ds-nav a:hover { background: var(--sp-surface-subtle); color: var(--sp-text); }
+    .ds-header .sp-btn { flex: none; }
+    @media (max-width: 899px) {
+      .ds-nav { display: none; }
+      .ds-header .sp-btn { margin-left: auto; }
+    }
+
+    .ds-hero { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 6vw, 5rem); }
+    .ds-hero__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+    @media (max-width: 860px) { .ds-hero__inner { grid-template-columns: 1fr; } }
+    .ds-hero__title {
+      margin: var(--sp-space-4) 0 var(--sp-space-5);
+      font-family: var(--sp-font-brand);
+      font-size: clamp(2.25rem, 4vw + 1rem, 3.5rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+    .ds-hero__lead {
+      margin-bottom: var(--sp-space-8);
+      color: var(--sp-text-secondary);
+      font-size: var(--sp-text-subheading);
+      line-height: 1.5;
+      max-width: 34rem;
+    }
+    .ds-actions { display: flex; flex-wrap: wrap; gap: var(--sp-space-3); }
+    .ds-hero__panel {
+      display: grid;
+      place-items: center;
+      gap: var(--sp-space-5);
+      padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 2.5rem);
+      border-radius: var(--sp-radius-2xl);
+      text-align: center;
+    }
+    .ds-hero__panel img { width: min(12rem, 70%); height: auto; }
+    .ds-hero__panel p { max-width: 22rem; }
+
+    .ds-section {
+      padding-block: clamp(3rem, 6vw, 5rem);
+      border-top: 1px solid var(--sp-border);
+      scroll-margin-top: 5rem;
+    }
+    .ds-section__head {
+      display: grid;
+      gap: var(--sp-space-3);
+      max-width: 46rem;
+      margin-bottom: var(--sp-space-10);
+    }
+    .ds-section__head p { color: var(--sp-text-secondary); }
+    .ds-subhead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--sp-space-2) var(--sp-space-4);
+      margin: var(--sp-space-10) 0 var(--sp-space-4);
+    }
+    .ds-subhead:first-child { margin-top: 0; }
+    .ds-subhead p { margin: 0; color: var(--sp-text-tertiary); font-size: var(--sp-text-caption); line-height: var(--sp-leading-caption); }
+
+    .ds-grid {
+      display: grid;
+      gap: var(--sp-space-4);
+      margin-bottom: var(--sp-space-4);
+    }
+    .ds-grid--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+    .ds-grid--3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+    .ds-grid--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+    .ds-grid--tokens { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+
+    /* Identity */
+    .ds-logo-preview {
+      display: grid;
+      place-items: center;
+      min-height: 9rem;
+      padding: var(--sp-space-5);
+      border: 1px solid var(--sp-border);
+      border-radius: var(--sp-radius-lg);
+      background: var(--sp-surface-subtle);
+    }
+    .ds-logo-preview--horizontal img { width: min(13rem, 80%); height: auto; }
+    .ds-logo-preview--stacked img { width: min(8.5rem, 60%); height: auto; }
+    .ds-mark-row { display: flex; align-items: flex-end; justify-content: center; gap: var(--sp-space-5); }
+    .ds-mark-row figure { display: grid; gap: var(--sp-space-2); justify-items: center; margin: 0; }
+    .ds-mark-row figcaption { font-size: var(--sp-text-caption); color: var(--sp-text-tertiary); }
+    .ds-asset-tile {
+      display: grid;
+      gap: var(--sp-space-4);
+      justify-items: center;
+      padding: var(--sp-space-5);
+      border: 1px solid var(--sp-border);
+      border-radius: var(--sp-radius-lg);
+      background: var(--sp-surface-subtle);
+      text-align: center;
+    }
+    .ds-asset-tile .ds-app-icon { width: 4.5rem; height: 4.5rem; border-radius: var(--sp-radius-tile); }
+    .ds-asset-tile .ds-app-icon--light { box-shadow: 0 0 0 1px var(--sp-border); }
+    .ds-favicons { display: flex; align-items: flex-end; gap: var(--sp-space-3); min-height: 3rem; }
+    .ds-asset-tile .sp-avatar { border-color: transparent; }
+
+    /* Color */
+    .ds-swatch {
+      overflow: hidden;
+      border: 1px solid var(--sp-border);
+      border-radius: var(--sp-radius-lg);
+      background: var(--sp-surface);
+    }
+    .ds-swatch__chip { height: 5rem; border-bottom: 1px solid var(--sp-border); box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.12); }
+    .ds-swatch__meta { display: grid; gap: 2px; padding: var(--sp-space-4); }
+    .ds-swatch__name { font-weight: 600; }
+    .ds-swatch__meta span { color: var(--sp-text-tertiary); font-size: var(--sp-text-caption); line-height: var(--sp-leading-caption); }
+    .ds-token {
+      display: grid;
+      gap: var(--sp-space-2);
+      padding: var(--sp-space-3);
+      border: 1px solid var(--sp-border);
+      border-radius: var(--sp-radius-lg);
+      background: var(--sp-surface);
+    }
+    .ds-token__preview {
+      display: grid;
+      place-items: center;
+      height: 3.5rem;
+      border: 1px solid var(--sp-border);
+      border-radius: var(--sp-radius-md);
+      font-size: var(--sp-text-caption);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .ds-token__name { font-family: var(--sp-font-mono); font-size: var(--sp-text-caption); line-height: var(--sp-leading-caption); }
+    .ds-token__use { color: var(--sp-text-tertiary); font-size: var(--sp-text-caption); line-height: var(--sp-leading-caption); }
+    .ds-note { color: var(--sp-text-tertiary); font-size: var(--sp-text-caption); line-height: 1.6; }
+
+    /* Typography */
+    .ds-font-card { display: grid; gap: var(--sp-space-4); align-content: space-between; }
+    .ds-font-sample { font-size: 2.25rem; line-height: 1.15; margin-bottom: var(--sp-space-2); }
+    .ds-font-sample--brand { font-family: var(--sp-font-brand); font-weight: 400; }
+    .ds-font-sample--sans { font-family: var(--sp-font-sans); font-weight: 600; letter-spacing: -0.02em; }
+    .ds-type-row {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: var(--sp-space-2) var(--sp-space-6);
+      align-items: baseline;
+      padding-block: var(--sp-space-6);
+      border-top: 1px solid var(--sp-border);
+    }
+    .ds-type-row:last-child { border-bottom: 1px solid var(--sp-border); }
+    @media (max-width: 640px) { .ds-type-row { grid-template-columns: 1fr; } }
+    .ds-type-meta { display: grid; gap: 2px; }
+    .ds-type-meta strong { font-weight: 600; }
+    .ds-type-meta span { color: var(--sp-text-tertiary); font-size: var(--sp-text-caption); line-height: var(--sp-leading-caption); }
+    .ds-specimen { min-width: 0; color: var(--sp-text); }
+    .ds-weights { display: flex; flex-wrap: wrap; gap: var(--sp-space-6); margin-top: var(--sp-space-4); }
+    .ds-weights span { color: var(--sp-text-secondary); font-size: var(--sp-text-caption); }
+
+    /* Space, radius, shadows */
+    .ds-space-list { display: grid; gap: var(--sp-space-1); }
+    .ds-space-row {
+      display: grid;
+      grid-template-columns: 8rem 3.5rem minmax(0, 1fr);
+      gap: var(--sp-space-3);
+      align-items: center;
+      padding-block: var(--sp-space-1);
+    }
+    .ds-space-row code { justify-self: start; }
+    .ds-space-row span { color: var(--sp-text-tertiary); font-size: var(--sp-text-caption); }
+    .ds-space-bar { display: block; height: 0.75rem; max-width: 100%; border-radius: var(--sp-radius-full); background: var(--sp-primary); }
+    @media (max-width: 520px) { .ds-space-row { grid-template-columns: 6.5rem 3rem minmax(0, 1fr); } }
+    .ds-shape { display: grid; gap: var(--sp-space-3); justify-items: start; }
+    .ds-shape__box { width: 4.5rem; height: 4.5rem; background: var(--sp-primary); }
+    .ds-shape span { color: var(--sp-text-tertiary); font-size: var(--sp-text-caption); }
+    .ds-shadow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--sp-space-5); }
+    .ds-shadow {
+      display: grid;
+      gap: var(--sp-space-1);
+      align-content: end;
+      min-height: 5.5rem;
+      padding: var(--sp-space-4);
+      border-radius: var(--sp-radius-lg);
+      background: var(--sp-surface);
+    }
+    .ds-shadow span { color: var(--sp-text-tertiary); font-size: var(--sp-text-caption); }
+
+    /* Motion */
+    .ds-stage {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 4 / 3;
+      padding: var(--sp-space-4);
+      overflow: hidden;
+      border-radius: var(--sp-radius-xl);
+      background: #000000;
+    }
+    .ds-stage img, .ds-stage svg { width: min(10rem, 80%); height: auto; }
+    .ds-stage .sp-still { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .ds-stage .sp-anim { display: none; }
+      .ds-stage .sp-still { display: inline; }
+    }
+    .ds-chat {
+      display: grid;
+      gap: var(--sp-space-3);
+      align-content: center;
+      min-height: 11rem;
+    }
+    .ds-chat__msg {
+      justify-self: end;
+      max-width: 85%;
+      padding: var(--sp-space-3) var(--sp-space-4);
+      border-radius: var(--sp-radius-lg) var(--sp-radius-lg) 4px var(--sp-radius-lg);
+      background: var(--sp-border-inverse);
+      color: var(--sp-text-inverse);
+    }
+    .ds-chat__row { display: flex; align-items: center; gap: var(--sp-space-3); }
+    .ds-kv { display: grid; gap: var(--sp-space-2); align-content: start; }
+    .ds-kv__row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--sp-space-4);
+      padding-block: var(--sp-space-2);
+      border-bottom: 1px solid var(--sp-border);
+      font-size: var(--sp-text-caption);
+      line-height: var(--sp-leading-caption);
+    }
+    .ds-kv__row:last-child { border-bottom: 0; }
+    .ds-kv__row span:last-child { color: var(--sp-text-secondary); text-align: right; }
+
+    /* Components */
+    .ds-group + .ds-group { margin-top: var(--sp-space-8); }
+    .ds-group__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-space-2) var(--sp-space-4); margin-bottom: var(--sp-space-4); }
+    .ds-group__head p { margin: 0; color: var(--sp-text-tertiary); font-size: var(--sp-text-caption); line-height: var(--sp-leading-caption); }
+    .ds-demo {
+      display: grid;
+      gap: var(--sp-space-5);
+      padding: clamp(1.25rem, 3vw, 2rem);
+      border: 1px solid var(--sp-border);
+      border-radius: var(--sp-radius-xl);
+      background: var(--sp-surface);
+    }
+    .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-space-3); }
+    .ds-col { display: grid; gap: var(--sp-space-3); align-content: start; }
+    .ds-inverse-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-space-3);
+      padding: var(--sp-space-5);
+      border-radius: var(--sp-radius-lg);
+      background: var(--sp-surface-inverse);
+    }
+    .ds-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      gap: var(--sp-space-5);
+      align-items: start;
+    }
+    .ds-span-all { grid-column: 1 / -1; }
+    .ds-skeleton-card { display: grid; gap: var(--sp-space-4); align-content: start; }
+    .ds-skeleton-head { display: flex; align-items: center; gap: var(--sp-space-3); }
+    .ds-skeleton-head .sp-skeleton:last-child { flex: 1; max-width: 9rem; }
+    .ds-dialog-form { display: grid; gap: var(--sp-space-4); }
+
+    /* Assets */
+    .ds-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--sp-border);
+      border-radius: var(--sp-radius-xl);
+      background: var(--sp-surface);
+    }
+    .ds-table { width: 100%; border-collapse: collapse; }
+    .ds-table th {
+      padding: var(--sp-space-3) var(--sp-space-5);
+      border-bottom: 1px solid var(--sp-border);
+      background: var(--sp-surface-subtle);
+      color: var(--sp-text-tertiary);
+      font-size: var(--sp-text-caption);
+      font-weight: 500;
+      letter-spacing: var(--sp-tracking-caps);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .ds-table td { padding: var(--sp-space-4) var(--sp-space-5); border-bottom: 1px solid var(--sp-border); }
+    .ds-table tr:last-child td { border-bottom: 0; }
+    .ds-table td:last-child { color: var(--sp-text-secondary); min-width: 18rem; }
+    @media (max-width: 640px) {
+      .ds-table thead { display: none; }
+      .ds-table, .ds-table tbody, .ds-table tr, .ds-table td { display: block; width: 100%; }
+      .ds-table tr { padding: var(--sp-space-4) var(--sp-space-5); border-bottom: 1px solid var(--sp-border); }
+      .ds-table tr:last-child { border-bottom: 0; }
+      .ds-table td { padding: 0; border: 0; }
+      .ds-table td:first-child { margin-bottom: var(--sp-space-1); }
+      .ds-table td:last-child { min-width: 0; }
+    }
+    .ds-snippets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--sp-space-4); }
+    .ds-snippets pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+    .ds-footer { padding-block: var(--sp-space-10); border-top: 1px solid var(--sp-border); }
+    .ds-footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-space-4);
+      color: var(--sp-text-tertiary);
+      font-size: var(--sp-text-caption);
+      line-height: var(--sp-leading-caption);
+    }
+    .ds-footer img { width: auto; height: 1.875rem; }
+    .ds-footer p { margin: 0; color: inherit; }
+  </style>
+</head>
+<body>
+  <a class="ds-skip" href="#main">Skip to content</a>
+
+  <header class="ds-header">
+    <div class="sp-container ds-header__inner">
+      <a class="ds-logo" href="#top" aria-label="Siphon design system home">
+        <img class="ds-theme-mark" src="../01_Logo/SVG/siphon-lockup-horizontal-black.svg" alt="Siphon" width="842" height="248">
+      </a>
+      <nav class="ds-nav" aria-label="Design system sections">
+        <a href="#product">Product</a>
+        <a href="#identity">Identity</a>
+        <a href="#color">Color</a>
+        <a href="#type">Type</a>
+        <a href="#space">Space</a>
+        <a href="#motion">Motion</a>
+        <a href="#components">Components</a>
+        <a href="#assets">Assets</a>
+      </nav>
+      <button class="sp-btn sp-btn--ghost sp-btn--sm" id="theme-toggle" type="button" aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5"/>
+          <path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"/>
+        </svg>
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ds-hero" id="top">
+      <div class="sp-container ds-hero__inner">
+        <div>
+          <p class="sp-eyebrow sp-text-tertiary">Siphon Design System · v1.0</p>
+          <h1 class="ds-hero__title">Build.<br>Explore.<br>Create.</h1>
+          <p class="ds-hero__lead">One monochrome, rounded system for product and web. The mark, motion and type come straight from the Siphon brand guidelines.</p>
+          <div class="ds-actions">
+            <a class="sp-btn sp-btn--primary" href="#components">Browse components</a>
+            <a class="sp-btn sp-btn--secondary" href="#color">See the tokens</a>
+            <a class="sp-btn sp-btn--secondary" href="../">View the pitch page</a>
+          </div>
+        </div>
+        <aside class="sp-card sp-card--inverse ds-hero__panel" aria-label="Brand principles">
+          <img class="ds-inverse-mark" src="../01_Logo/SVG/siphon-mark-black.svg" alt="Siphon mark" width="187" height="128">
+          <p class="sp-text-secondary">Three drops pull apart, stretch and join back into one. Scattered ideas, one place.</p>
+          <div class="ds-row" style="justify-content: center;">
+            <span class="sp-badge">Monochrome</span>
+            <span class="sp-badge">Rounded</span>
+            <span class="sp-badge">Fluid</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================== PRODUCT ============================== -->
+    <section class="ds-section" id="product">
+      <div class="sp-container">
+        <div class="ds-section__head">
+          <p class="sp-eyebrow sp-text-tertiary">Product</p>
+          <h2>One Naira workspace for frontier AI</h2>
+          <p>Siphon (<code>usesiphon.dev</code>) is an AI chat and workspace web app and mobile PWA. It pairs with an open-source terminal coding CLI (<code>@usesiphon/cli</code>) and is built for users in Nigeria to reach frontier AI models with prepaid, Naira-denominated Compute Packs.</p>
+        </div>
+
+        <div class="ds-grid ds-grid--2">
+          <article class="sp-card sp-card--inverse">
+            <p class="sp-eyebrow sp-text-tertiary">Tagline</p>
+            <p class="sp-text-subheading" style="margin-top: 0.75rem;">One Naira workspace for frontier AI chat, document analysis, code canvas, and terminal coding—no dollar cards or monthly subscriptions required.</p>
+          </article>
+          <article class="sp-card">
+            <p class="sp-eyebrow sp-text-tertiary">Short description</p>
+            <p class="sp-text-secondary" style="margin-top: 0.75rem;">Siphon is an AI workspace and terminal coding agent built for Nigeria. Buy fixed Naira-denominated Compute Packs via Paystack (₦1,500–₦25,000) and spend Compute Units across frontier AI models for chat, file and image uploads, web search, code and document canvas, and CLI coding—with zero recurring USD subscriptions.</p>
+          </article>
+        </div>
+
+        <div class="ds-subhead">
+          <h3 class="sp-text-subheading">Core capabilities</h3>
+          <p>What the product does, in short.</p>
+        </div>
+        <div class="ds-grid ds-grid--2">
+          <article class="sp-card">
+            <h3 class="sp-card__title">Multi-model workspace</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Switch between everyday fast, pro coding and flagship reasoning models inside one thread.</p>
+          </article>
+          <article class="sp-card">
+            <h3 class="sp-card__title">Naira-only Compute Packs</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Non-withdrawable, non-transferable, closed-loop software usage credits denominated only in Naira (₦) and Compute Units.</p>
+          </article>
+          <article class="sp-card">
+            <h3 class="sp-card__title">Terminal coding CLI</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;"><code>@usesiphon/cli</code> runs coding tasks from the terminal with the same Siphon account and Compute Unit balance.</p>
+          </article>
+          <article class="sp-card">
+            <h3 class="sp-card__title">Built-in privacy</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Ephemeral Private Chat Mode keeps no database history. Uploaded files expire automatically after 24 hours.</p>
+          </article>
+        </div>
+
+        <div class="ds-subhead">
+          <h3 class="sp-text-subheading">Compute Packs and platforms</h3>
+          <p>Fixed packs bought through Paystack's hosted checkout. Spend Compute Units on usage only.</p>
+        </div>
+        <div class="ds-row">
+          <span class="sp-badge sp-badge--solid">₦1,500</span>
+          <span class="sp-badge sp-badge--solid">₦3,000</span>
+          <span class="sp-badge sp-badge--solid">₦5,000</span>
+          <span class="sp-badge sp-badge--solid">₦10,000</span>
+          <span class="sp-badge sp-badge--solid">₦25,000</span>
+          <span class="sp-badge sp-badge--outline">Web app</span>
+          <span class="sp-badge sp-badge--outline">Mobile PWA</span>
+          <span class="sp-badge sp-badge--outline">CLI</span>
+        </div>
+        <p class="ds-note">Compute Packs are closed-loop usage credits. They are not cash and cannot be withdrawn or transferred.</p>
+
+        <div class="ds-subhead">
+          <h3 class="sp-text-subheading">Extended overview</h3>
+        </div>
+        <p class="sp-text-body" style="max-width: var(--sp-measure);">Siphon gives Nigerian developers, students, founders and creators instant access to multiple frontier AI models under one roof—through the web, mobile PWA and the <code>@usesiphon/cli</code> terminal tool. Instead of managing foreign virtual cards or recurring monthly subscriptions, users buy fixed, closed-loop Naira Compute Packs through Paystack's hosted checkout and spend Compute Units strictly on usage across chat, document processing, code generation and Private Chat Mode.</p>
+      </div>
+    </section>
+
+    <!-- ============================== IDENTITY ============================== -->
+    <section class="ds-section" id="identity">
+      <div class="sp-container">
+        <div class="ds-section__head">
+          <p class="sp-eyebrow sp-text-tertiary">Foundations</p>
+          <h2>Modern. Intelligent. Fluid.</h2>
+          <p>Siphon draws scattered ideas into one place and helps them take shape. The identity is monochrome and rounded, so the work stays in front. Keep the logo exactly as supplied.</p>
+        </div>
+
+        <div class="ds-grid ds-grid--3">
+          <article class="sp-card">
+            <h3 class="sp-card__title">Modern.</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Clean geometry, generous space and no ornament.</p>
+          </article>
+          <article class="sp-card">
+            <h3 class="sp-card__title">Intelligent.</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Clear, accurate and quietly confident.</p>
+          </article>
+          <article class="sp-card">
+            <h3 class="sp-card__title">Fluid.</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.5rem;">Soft joins and rounded forms that keep ideas moving.</p>
+          </article>
+        </div>
+        <p class="ds-note" style="margin-bottom: 2.5rem;">Voice: short, direct and calm. Verbs first. Sentence case.</p>
+
+        <div class="ds-subhead">
+          <h3 class="sp-text-subheading">Logo lockups</h3>
+          <p>Use the horizontal lockup by default and the stacked lockup in square or narrow spaces. Use the mark alone when the brand is already clear.</p>
+        </div>
+        <div class="ds-grid ds-grid--3">
+          <article class="sp-card">
+            <div class="ds-logo-preview ds-logo-preview--horizontal">
+              <img class="ds-theme-mark" src="../01_Logo/SVG/siphon-lockup-horizontal-black.svg" alt="Siphon horizontal lockup" width="842" height="248">
+            </div>
+            <h3 class="sp-card__title" style="margin-top: 1rem;">Horizontal lockup</h3>
+            <p class="sp-text-caption sp-text-tertiary" style="margin-top: 0.25rem;">Default. Minimum width 96 px · 25 mm.</p>
+          </article>
+          <article class="sp-card sp-card--inverse">
+            <div class="ds-logo-preview ds-logo-preview--stacked">
+              <img class="ds-inverse-mark" src="../01_Logo/SVG/siphon-lockup-stacked-black.svg" alt="Siphon stacked lockup" width="500" height="500">
+            </div>
+            <h3 class="sp-card__title" style="margin-top: 1rem;">Stacked lockup</h3>
+            <p class="sp-text-caption sp-text-tertiary" style="margin-top: 0.25rem;">For square or narrow spaces. Minimum width 64 px · 18 mm.</p>
+          </article>
+          <article class="sp-card">
+            <div class="ds-logo-preview">
+              <div class="ds-mark-row">
+                <figure>
+                  <img class="ds-theme-mark" src="../01_Logo/SVG/siphon-mark-black.svg" alt="Siphon mark at 16 px" style="width: 16px; height: auto;" width="187" height="128">
+                  <figcaption>16 px</figcaption>
+                </figure>
+                <figure>
+                  <img class="ds-theme-mark" src="../01_Logo/SVG/siphon-mark-black.svg" alt="Siphon mark at 32 px" style="width: 32px; height: auto;" width="187" height="128">
+                  <figcaption>32 px</figcaption>
+                </figure>
+                <figure>
+                  <img class="ds-theme-mark" src="../01_Logo/SVG/siphon-mark-black.svg" alt="Siphon mark at 64 px" style="width: 64px; height: auto;" width="187" height="128">
+                  <figcaption>64 px</figcaption>
+                </figure>
+              </div>
+            </div>
+            <h3 class="sp-card__title" style="margin-top: 1rem;">The mark</h3>
+            <p class="sp-text-caption sp-text-tertiary" style="margin-top: 0.25rem;">Minimum width 16 px · 5 mm. Clear space = one lobe width (x) on every side.</p>
+          </article>
+        </div>
+
+        <div class="ds-subhead">
+          <h3 class="sp-text-subheading">App icon, favicon and avatar</h3>
+          <p>White mark on black, centered, filling about 62% of the tile. The tile corner radius is 22.5% of its width.</p>
+        </div>
+        <div class="ds-grid ds-grid--4">
+          <div class="ds-asset-tile">
+            <img class="ds-app-icon" src="../02_App_Icon/siphon-app-icon-dark-128.png" alt="Dark app icon" width="128" height="128">
+            <p class="sp-text-caption sp-text-tertiary" style="margin: 0;">App icon · dark</p>
+          </div>
+          <div class="ds-asset-tile">
+            <img class="ds-app-icon ds-app-icon--light" src="../02_App_Icon/siphon-app-icon-light-128.png" alt="Light app icon" width="128" height="128">
+            <p class="sp-text-caption sp-text-tertiary" style="margin: 0;">App icon · light</p>
+          </div>
+          <div class="ds-asset-tile">
+            <div class="ds-favicons">
+              <img src="../03_Favicon/favicon-16.png" alt="Favicon 16 px" width="16" height="16">
+              <img src="../03_Favicon/favicon-32.png" alt="Favicon 32 px" width="32" height="32">
+              <img src="../03_Favicon/favicon-48.png" alt="Favicon 48 px" width="48" height="48">
+            </div>
+            <p class="sp-text-caption sp-text-tertiary" style="margin: 0;">Favicon · 16 / 32 / 48 px</p>
+          </div>
+          <div class="ds-asset-tile">
+            <img class="sp-avatar sp-avatar--lg" src="../04_Social/avatar-dark-400.png" alt="Siphon avatar" width="400" height="400">
+            <p class="sp-text-caption sp-text-tertiary" style="margin: 0;">Social avatar · 400 px</p>
+          </div>
+        </div>
+        <p class="ds-note">Do not stretch, rotate, recolor, outline or add shadows to the logo. Do not place it on low-contrast backgrounds.</p>
+      </div>
+    </section>
+
+    <!-- ============================== COLOR ============================== -->
+    <section class="ds-section" id="color">
+      <div class="sp-container">
+        <div class="ds-section__head">
+          <p class="sp-eyebrow sp-text-tertiary">Color</p>
+          <h2>Monochrome, with room to breathe</h2>
+          <p>Black and white carry the brand. Greys support text and depth and are never used as accents. There are no status colors: alerts use icons and border weight instead.</p>
+        </div>
+
+        <div class="ds-subhead">
+          <h3 class="sp-text-subheading">Brand palette</h3>
+          <p>Five core colors. CMYK values are approximate; use rich black (C60 M40 Y40 K100) for large print areas.</p>
+        </div>
+        <div class="ds-grid ds-grid--3">
+          <div class="ds-swatch">
+            <div class="ds-swatch__chip" style="background: #000000;"></div>
+            <div class="ds-swatch__meta">
+              <span class="ds-swatch__name">Siphon Black</span>
+              <span>#000000 · RGB 0 0 0 · CMYK 0 0 0 100</span>
+            </div>
+          </div>
+          <div class="ds-swatch">
+            <div class="ds-swatch__chip" style="background: #FFFFFF;"></div>
+            <div class="ds-swatch__meta">
+              <span class="ds-swatch__name">Siphon White</span>
+              <span>#FFFFFF · RGB 255 255 255 · CMYK 0 0 0 0</span>
+            </div>
+          </div>
+          <div class="ds-swatch">
+            <div class="ds-swatch__chip" style="background: #1A1A1A;"></div>
+            <div class="ds-swatch__meta">
+              <span class="ds-swatch__name">Graphite</span>
+              <span>#1A1A1A · RGB 26 26 26 · CMYK 0 0 0 90</span>
+            </div>
+          </div>
+          <div class="ds-swatch">
+            <div class="ds-swatch__chip" style="background: #8A8A8A;"></div>
+            <div class="ds-swatch__meta">
+              <span class="ds-swatch__name">Mist</span>
+              <span>#8A8A8A · RGB 138 138 138 · CMYK 0 0 0 46</span>
+            </div>
+          </div>
+          <div class="ds-swatch">
+            <div class="ds-swatch__chip" style="background: #E8E8EA;"></div>
+            <div class="ds-swatch__meta">
+              <span class="ds-swatch__name">Cloud</span>
+              <span>#E8E8EA · RGB 232 232 234 · CMYK 0 0 1 9</span>
+            </div>
+          </div>
+        </div>
+        <p class="ds-note" style="margin-bottom: 2.5rem;">Support tints between these five colors (#F7F7F8, #D5D5D8, #555555, #6B6B6B, #363636, #2E2E30, #111112) give accessible text contrast and dark surfaces. They stay strictly neutral. Full values are in <code>tokens.json</code>.</p>
+
+        <div class="ds-subhead">
+          <h3 class="sp-text-subheading">Semantic tokens</h3>
+          <p>Components use these names only. They flip with the theme: toggle the header button to see them change.</p>
+        </div>
+        <div class="ds-grid ds-grid--tokens">
+          <div class="ds-token">
+            <div class="ds-token__preview" style="background: var(--sp-bg); color: var(--sp-text);">Aa</div>
+            <span class="ds-token__name">--sp-bg</span>
+            <span class="ds-token__use">Page background</span>
+          </div>
+          <div class="ds-token">
+            <div class="ds-token__preview" style="background: var(--sp-surface); color: var(--sp-text);">Aa</div>
+            <span class="ds-token__name">--sp-surface</span>
+            <span class="ds-token__use">Cards, dialogs, sheets</span>
+          </div>
+          <div class="ds-token">
+            <div class="ds-token__preview" style="background: var(--sp-surface-subtle); color: var(--sp-text);">Aa</div>
+            <span class="ds-token__name">--sp-surface-subtle</span>
+            <span class="ds-token__use">Quiet fills and wells</span>
+          </div>
+          <div class="ds-token">
+            <div class="ds-token__preview" style="background: var(--sp-surface-strong); color: var(--sp-text);">Aa</div>
+            <span class="ds-token__name">--sp-surface-strong</span>
+            <span class="ds-token__use">Pressed and stronger fills</span>
+          </div>
+          <div class="ds-token">
+            <div class="ds-token__preview" style="background: var(--sp-surface-inverse); color: var(--sp-text-inverse);">Aa</div>
+            <span class="ds-token__name">--sp-surface-inverse</span>
+            <span class="ds-token__use">Inverse brand panels</span>
+          </div>
+          <div class="ds-token">
+            <div class="ds-token__preview" style="background: var(--sp-primary); color: var(--sp-primary-fg);">Button</div>
+            <span class="ds-token__name">--sp-primary</span>
+            <span class="ds-token__use">Primary button fill</span>
+          </div>
+          <div class="ds-token">
+            <div class="ds-token__preview" style="color: var(--sp-text);">Text</div>
+            <span class="ds-token__name">--sp-text</span>
+            <span class="ds-token__use">Primary text</span>
+          </div>
+          <div class="ds-token">
+            <div class="ds-token__preview" style="color: var(--sp-text-secondary);">Text</div>
+            <span class="ds-token__name">--sp-text-secondary</span>
+            <span class="ds-token__use">Supporting copy</span>
+          </div>
+          <div class="ds-token">
+            <div class="ds-token__preview" style="color: var(--sp-text-tertiary);">Text</div>
+            <span class="ds-token__name">--sp-text-tertiary</span>
+            <span class="ds-token__use">Captions and hints</span>
+          </div>
+          <div class="ds-token">
+            <div class="ds-token__preview" style="border: 2px solid var(--sp-border);">Hairline</div>
+            <span class="ds-token__name">--sp-border</span>
+            <span class="ds-token__use">Dividers and card edges</span>
+          </div>
+          <div class="ds-token">
+            <div class="ds-token__preview" style="border: 2px solid var(--sp-border-strong);">Strong</div>
+            <span class="ds-token__name">--sp-border-strong</span>
+            <span class="ds-token__use">Input edges and outlines</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TYPE ============================== -->
+    <section class="ds-section" id="type">
+      <div class="sp-container">
+        <div class="ds-section__head">
+          <p class="sp-eyebrow sp-text-tertiary">Typography</p>
+          <h2>DM Sans does the work. Audiowide signs it.</h2>
+          <p>Audiowide is for the wordmark and short display moments only. DM Sans carries headlines, body and interface text. Both are self-hosted in <code>06_Fonts</code>.</p>
+        </div>
+
+        <div class="ds-grid ds-grid--2">
+          <article class="sp-card ds-font-card">
+            <div>
+              <p class="sp-eyebrow sp-text-tertiary">Brand display · weight 400</p>
+              <p class="ds-font-sample ds-font-sample--brand">siphon</p>
+              <p class="sp-text-secondary">Audiowide Regular. Wordmark and short display lines only. Never set paragraphs in it.</p>
+            </div>
+            <p class="sp-text-caption sp-text-tertiary">SIL Open Font License · <code>--sp-font-brand</code></p>
+          </article>
+          <article class="sp-card ds-font-card">
+            <div>
+              <p class="sp-eyebrow sp-text-tertiary">Text and interface · weights 400–700</p>
+              <p class="ds-font-sample ds-font-sample--sans">Aa Bb Cc 0123</p>
+              <p class="sp-text-secondary">DM Sans. Headlines, body copy, labels and UI text. Variable weight from 100 to 1000.</p>
+            </div>
+            <p class="sp-text-caption sp-text-tertiary">SIL Open Font License · <code>--sp-font-sans</code></p>
+          </article>
+        </div>
+
+        <div class="ds-subhead">
+          <h3 class="sp-text-subheading">Type scale</h3>
+          <p>Size / line height in px. Tokens are rem-based; line heights are unitless.</p>
+        </div>
+        <div>
+          <div class="ds-type-row">
+            <div class="ds-type-meta">
+              <strong>Display</strong>
+              <span>56 / 60 · DM Sans Bold</span>
+              <span><code>--sp-text-display</code></span>
+            </div>
+            <div class="ds-specimen sp-text-display">Build. Explore.</div>
+          </div>
+          <div class="ds-type-row">
+            <div class="ds-type-meta">
+              <strong>Heading</strong>
+              <span>32 / 38 · DM Sans Semibold</span>
+              <span><code>--sp-text-heading</code></span>
+            </div>
+            <div class="ds-specimen sp-text-heading">The AI companion for creators</div>
+          </div>
+          <div class="ds-type-row">
+            <div class="ds-type-meta">
+              <strong>Subheading</strong>
+              <span>20 / 28 · DM Sans Semibold</span>
+              <span><code>--sp-text-subheading</code></span>
+            </div>
+            <div class="ds-specimen sp-text-subheading">Builders and thinkers</div>
+          </div>
+          <div class="ds-type-row">
+            <div class="ds-type-meta">
+              <strong>Body</strong>
+              <span>16 / 26 · DM Sans Regular</span>
+              <span><code>--sp-text-body</code></span>
+            </div>
+            <div class="ds-specimen sp-text-body">Siphon draws scattered ideas into one place and helps them take shape.</div>
+          </div>
+          <div class="ds-type-row">
+            <div class="ds-type-meta">
+              <strong>Caption</strong>
+              <span>13 / 18 · DM Sans Regular</span>
+              <span><code>--sp-text-caption</code></span>
+            </div>
+            <div class="ds-specimen sp-text-caption">Interface labels and small print</div>
+          </div>
+        </div>
+        <div class="ds-weights">
+          <span style="font-weight: 400;">Regular 400</span>
+          <span style="font-weight: 500;">Medium 500</span>
+          <span style="font-weight: 600;">Semibold 600</span>
+          <span style="font-weight: 700;">Bold 700</span>
+        </div>
+        <p class="ds-note" style="margin-top: 1rem;">Audiowide at display size is reserved for the wordmark and short brand lines. Use <code>.sp-text-brand</code>. Keep body text within <code>--sp-measure</code> (65 characters).</p>
+      </div>
+    </section>
+
+    <!-- ============================== SPACE, SHAPE, DEPTH ============================== -->
+    <section class="ds-section" id="space">
+      <div class="sp-container">
+        <div class="ds-section__head">
+          <p class="sp-eyebrow sp-text-tertiary">Space, shape and depth</p>
+          <h2>A 4 px rhythm, soft corners</h2>
+          <p>Spacing follows a 4 px base. Corners stay generous and rounded like the mark. Elevation is soft and monochrome.</p>
+        </div>
+
+        <div class="ds-subhead">
+          <h3 class="sp-text-subheading">Spacing</h3>
+          <p>Use spacing tokens for padding, gaps and margins. Avoid off-scale values.</p>
+        </div>
+        <div class="ds-space-list">
+          <div class="ds-space-row"><code>--sp-space-1</code><span>4 px</span><span class="ds-space-bar" style="width: var(--sp-space-1);"></span></div>
+          <div class="ds-space-row"><code>--sp-space-2</code><span>8 px</span><span class="ds-space-bar" style="width: var(--sp-space-2);"></span></div>
+          <div class="ds-space-row"><code>--sp-space-3</code><span>12 px</span><span class="ds-space-bar" style="width: var(--sp-space-3);"></span></div>
+          <div class="ds-space-row"><code>--sp-space-4</code><span>16 px</span><span class="ds-space-bar" style="width: var(--sp-space-4);"></span></div>
+          <div class="ds-space-row"><code>--sp-space-5</code><span>20 px</span><span class="ds-space-bar" style="width: var(--sp-space-5);"></span></div>
+          <div class="ds-space-row"><code>--sp-space-6</code><span>24 px</span><span class="ds-space-bar" style="width: var(--sp-space-6);"></span></div>
+          <div class="ds-space-row"><code>--sp-space-8</code><span>32 px</span><span class="ds-space-bar" style="width: var(--sp-space-8);"></span></div>
+          <div class="ds-space-row"><code>--sp-space-10</code><span>40 px</span><span class="ds-space-bar" style="width: var(--sp-space-10);"></span></div>
+          <div class="ds-space-row"><code>--sp-space-12</code><span>48 px</span><span class="ds-space-bar" style="width: var(--sp-space-12);"></span></div>
+          <div class="ds-space-row"><code>--sp-space-16</code><span>64 px</span><span class="ds-space-bar" style="width: var(--sp-space-16);"></span></div>
+          <div class="ds-space-row"><code>--sp-space-20</code><span>80 px</span><span class="ds-space-bar" style="width: var(--sp-space-20);"></span></div>
+          <div class="ds-space-row"><code>--sp-space-24</code><span>96 px</span><span class="ds-space-bar" style="width: var(--sp-space-24);"></span></div>
+        </div>
+
+        <div class="ds-subhead">
+          <h3 class="sp-text-subheading">Radius</h3>
+          <p>App icon tiles use 22.5% of the width. UI corners step from 6 px to 36 px, with pills for controls.</p>
+        </div>
+        <div class="ds-grid ds-grid--4">
+          <div class="ds-shape"><div class="ds-shape__box" style="border-radius: var(--sp-radius-xs);"></div><span>xs · 6 px</span></div>
+          <div class="ds-shape"><div class="ds-shape__box" style="border-radius: var(--sp-radius-sm);"></div><span>sm · 10 px</span></div>
+          <div class="ds-shape"><div class="ds-shape__box" style="border-radius: var(--sp-radius-md);"></div><span>md · 14 px</span></div>
+          <div class="ds-shape"><div class="ds-shape__box" style="border-radius: var(--sp-radius-lg);"></div><span>lg · 20 px</span></div>
+          <div class="ds-shape"><div class="ds-shape__box" style="border-radius: var(--sp-radius-xl);"></div><span>xl · 28 px</span></div>
+          <div class="ds-shape"><div class="ds-shape__box" style="border-radius: var(--sp-radius-2xl);"></div><span>2xl · 36 px</span></div>
+          <div class="ds-shape"><div class="ds-shape__box" style="border-radius: var(--sp-radius-full);"></div><span>full · pills</span></div>
+          <div class="ds-shape"><div class="ds-shape__box" style="border-radius: var(--sp-radius-tile);"></div><span>tile · 22.5%</span></div>
+        </div>
+
+        <div class="ds-subhead">
+          <h3 class="sp-text-subheading">Elevation</h3>
+          <p>Shadows are theme-aware. Prefer borders over heavy shadows for dense interface areas.</p>
+        </div>
+        <div class="ds-shadow-grid">
+          <div class="ds-shadow" style="box-shadow: var(--sp-shadow-sm);"><span>--sp-shadow-sm</span></div>
+          <div class="ds-shadow" style="box-shadow: var(--sp-shadow-md);"><span>--sp-shadow-md</span></div>
+          <div class="ds-shadow" style="box-shadow: var(--sp-shadow-lg);"><span>--sp-shadow-lg</span></div>
+          <div class="ds-shadow" style="box-shadow: var(--sp-shadow-xl);"><span>--sp-shadow-xl</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== MOTION ============================== -->
+    <section class="ds-section" id="motion">
+      <div class="sp-container">
+        <div class="ds-section__head">
+          <p class="sp-eyebrow sp-text-tertiary">Motion</p>
+          <h2>Fluid, never fussy</h2>
+          <p>The brand moves like liquid: drops gather, stretch and merge. Use the supplied <code>07_Motion</code> assets for hero and AI states, and the CSS helpers for small interface feedback. Under reduced motion all loops on this page hold a still frame.</p>
+        </div>
+
+        <div class="ds-grid ds-grid--3">
+          <article class="sp-card">
+            <div class="ds-stage">
+              <svg class="ds-motion-svg" viewBox="-41.30 -85.46 270 270" role="img" aria-label="Siphon gooey loader animation: three drops gather and spring into the mark">
+                <defs><filter id="sp-goo-loader" filterUnits="userSpaceOnUse" x="-600" y="-600" width="1600" height="1600" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="14"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9"/></filter></defs>
+                <rect x="-41.3" y="-85.45666666666668" width="270" height="270" fill="#000"/>
+                <g class="sp-anim" filter="url(#sp-goo-loader)" fill="#fff"><circle cx="93.70" cy="49.54" r="24.42"><animate attributeName="cx" values="93.70;93.70;26.60;32.58;32.58;93.70;93.70" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/><animate attributeName="cy" values="49.54;49.54;28.89;30.73;30.73;49.54;49.54" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/><animate attributeName="r" values="24.42;24.42;34.84;33.91;33.91;24.42;24.42" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/></circle><circle cx="93.70" cy="49.54" r="24.13"><animate attributeName="cx" values="93.70;93.70;160.46;154.51;154.51;93.70;93.70" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/><animate attributeName="cy" values="49.54;49.54;28.77;30.62;30.62;49.54;49.54" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/><animate attributeName="r" values="24.13;24.13;34.43;33.51;33.51;24.13;24.13" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/></circle><circle cx="93.70" cy="49.54" r="28.56"><animate attributeName="cx" values="93.70;93.70;94.04;94.01;94.01;93.70;93.70" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/><animate attributeName="cy" values="49.54;49.54;90.97;87.28;87.28;49.54;49.54" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/><animate attributeName="r" values="28.56;28.56;40.76;39.67;39.67;28.56;28.56" keyTimes="0;.12;0.3090;.45;.7;.92;1" calcMode="spline" keySplines="0 0 1 1;.22 .9 .45 1;.55 0 .75 1;0 0 1 1;.65 0 .35 1;0 0 1 1" dur="3.4s" repeatCount="indefinite"/></circle></g>
+                <g class="sp-still" filter="url(#sp-goo-loader)" fill="#fff"><circle cx="32.58" cy="30.73" r="33.91"/><circle cx="154.51" cy="30.62" r="33.51"/><circle cx="94.01" cy="87.28" r="39.67"/></g>
+              </svg>
+            </div>
+            <h3 class="sp-card__title" style="margin-top: 1rem;">Loader</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.25rem;">Gathers as one drop, springs open into the logo, then pulls back. 3.4 s loop.</p>
+            <p class="sp-text-caption sp-text-tertiary" style="margin-top: 0.5rem;">SVG · Lottie · GIF · static SVG · <code>--sp-duration-loader</code></p>
+          </article>
+          <article class="sp-card">
+            <div class="ds-stage">
+              <svg class="ds-motion-svg" viewBox="-41.30 -85.46 270 270" role="img" aria-label="Siphon AI thinking animation: three drops orbit, merge and separate">
+                <defs><filter id="sp-goo-thinking" filterUnits="userSpaceOnUse" x="-600" y="-600" width="1600" height="1600" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="14"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9"/></filter></defs>
+                <rect x="-41.3" y="-85.45666666666668" width="270" height="270" fill="#000"/>
+                <g class="sp-anim" filter="url(#sp-goo-thinking)" fill="#fff" transform="translate(93.70 49.54)"><g><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="3s" repeatCount="indefinite"/><circle cy="0" cx="22" r="22.38"><animate attributeName="cx" values="16;42;16" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.5s" begin="-0.0s" repeatCount="indefinite"/><animate attributeName="r" values="20.59;24.17;20.59" dur="1.5s" repeatCount="indefinite"/></circle></g><g><animateTransform attributeName="transform" type="rotate" from="120 0 0" to="480 0 0" dur="3s" repeatCount="indefinite"/><circle cy="0" cx="22" r="22.12"><animate attributeName="cx" values="16;42;16" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.5s" begin="-0.5s" repeatCount="indefinite"/><animate attributeName="r" values="20.35;23.89;20.35" dur="1.5s" repeatCount="indefinite"/></circle></g><g><animateTransform attributeName="transform" type="rotate" from="240 0 0" to="600 0 0" dur="3s" repeatCount="indefinite"/><circle cy="0" cx="22" r="26.18"><animate attributeName="cx" values="16;42;16" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="1.5s" begin="-1.0s" repeatCount="indefinite"/><animate attributeName="r" values="24.09;28.28;24.09" dur="1.5s" repeatCount="indefinite"/></circle></g></g>
+                <g class="sp-still" filter="url(#sp-goo-thinking)" fill="#fff" transform="translate(93.70 49.54)"><circle cx="46" cy="0" r="20.59"/><circle cx="46" cy="0" r="20.35" transform="rotate(120)"/><circle cx="46" cy="0" r="24.09" transform="rotate(240)"/></g>
+              </svg>
+            </div>
+            <h3 class="sp-card__title" style="margin-top: 1rem;">AI thinking</h3>
+            <p class="sp-text-secondary" style="margin-top: 0.25rem;">The drops orbit, merge and separate while the model works. 3 s loop.</p>
+            <p class="sp-text-caption sp-text-tertiary" style="margin-top: 0.5rem;">SVG · Lottie · GIF · static SVG · <code>--sp-duration-thinking</code></p>
+          </article>
+          <article class="sp-card sp-card--inverse ds-chat">
+            <div class="ds-chat__msg">Help me name my new project</div>
+            <div class="ds-chat__row">
+              <span class="sp-typing" aria-hidden="true">
+                <span class="sp-typing__dot"></span>
+                <span class="sp-typing__dot"></span>
+                <span class="sp-typing__dot"></span>
+              </span>
+              <span class="sp-shimmer-text">Thinking…</span>
+            </div>
+            <p class="sp-text-caption sp-text-secondary" style="margin: 0;">Inline indicator. Three drops on a 1.2 s loop with a 2 s shimmer label. Both stop under reduced motion.</p>
+          </article>
+        </div>
+
+        <div class="ds-grid ds-grid--2" style="margin-top: 1rem;">
+          <article class="sp-card ds-kv">
+            <p class="sp-eyebrow sp-text-tertiary">Durations</p>
+            <div class="ds-kv__row"><code>--sp-duration-fast</code><span>160 ms · hover, focus</span></div>
+            <div class="ds-kv__row"><code>--sp-duration-base</code><span>240 ms · switches, dialogs</span></div>
+            <div class="ds-kv__row"><code>--sp-duration-slow</code><span>360 ms · reveals</span></div>
+            <div class="ds-kv__row"><code>--sp-duration-slower</code><span>520 ms · larger transitions</span></div>
+            <div class="ds-kv__row"><code>--sp-duration-typing</code><span>1200 ms · typing loop</span></div>
+            <div class="ds-kv__row"><code>--sp-duration-shimmer</code><span>2000 ms · shimmer loop</span></div>
+            <div class="ds-kv__row"><code>--sp-duration-loader</code><span>3400 ms · loader loop</span></div>
+          </article>
+          <article class="sp-card ds-kv">
+            <p class="sp-eyebrow sp-text-tertiary">Easings</p>
+            <div class="ds-kv__row"><code>--sp-ease-out</code><span>cubic-bezier(0.2, 0, 0, 1)</span></div>
+            <div class="ds-kv__row"><code>--sp-ease-in-out</code><span>cubic-bezier(0.65, 0, 0.35, 1)</span></div>
+            <div class="ds-kv__row"><code>--sp-ease-spring</code><span>cubic-bezier(0.34, 1.56, 0.64, 1)</span></div>
+            <div class="ds-kv__row"><code>--sp-ease-linear</code><span>linear · continuous loops</span></div>
+            <p class="ds-note" style="margin-top: 0.5rem;">The spring and in-out curves come from the loader keyframes. Under <code>prefers-reduced-motion</code>, loops stop and elements hold a calm static state.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== COMPONENTS ============================== -->
+    <section class="ds-section" id="components">
+      <div class="sp-container">
+        <div class="ds-section__head">
+          <p class="sp-eyebrow sp-text-tertiary">Components</p>
+          <h2>Built from tokens</h2>
+          <p>Every component uses semantic tokens only, so light and dark themes need no component overrides. All controls show a visible focus ring and respect reduced motion.</p>
+        </div>
+
+        <div class="ds-group">
+          <div class="ds-group__head">
+            <h3 class="sp-text-subheading">Buttons</h3>
+            <p>Pill shape, 44 px default height. Use one primary action per view.</p>
+          </div>
+          <div class="ds-demo">
+            <div class="ds-row">
+              <button class="sp-btn sp-btn--primary" type="button">Get started</button>
+              <button class="sp-btn sp-btn--secondary" type="button">Learn more</button>
+              <button class="sp-btn sp-btn--ghost" type="button">Cancel</button>
+              <button class="sp-btn sp-btn--ghost sp-btn--icon" type="button" aria-label="Add item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <button class="sp-btn sp-btn--primary" type="button" disabled>Disabled</button>
+            </div>
+            <div class="ds-row">
+              <button class="sp-btn sp-btn--primary sp-btn--sm" type="button">Small</button>
+              <button class="sp-btn sp-btn--secondary" type="button">Default</button>
+              <button class="sp-btn sp-btn--primary sp-btn--lg" type="button">Large</button>
+            </div>
+            <div class="ds-inverse-strip sp-on-inverse">
+              <button class="sp-btn sp-btn--primary" type="button">Primary on inverse</button>
+              <button class="sp-btn sp-btn--secondary" type="button">Secondary</button>
+              <button class="sp-btn sp-btn--ghost" type="button">Ghost</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-group">
+          <div class="ds-group__head">
+            <h3 class="sp-text-subheading">Form fields</h3>
+            <p>Labels are caption size. Hints explain, errors say how to fix the problem.</p>
+          </div>
+          <div class="ds-demo">
+            <div class="ds-form-grid">
+              <div class="sp-field">
+                <label class="sp-field__label" for="demo-name">Project name</label>
+                <input class="sp-input" id="demo-name" type="text" placeholder="Untitled project" aria-describedby="demo-name-hint">
+                <span class="sp-field__hint" id="demo-name-hint">Shown in your workspace.</span>
+              </div>
+              <div class="sp-field">
+                <label class="sp-field__label" for="demo-model">Model</label>
+                <select class="sp-select" id="demo-model">
+                  <option>Siphon fast</option>
+                  <option selected>Siphon balanced</option>
+                  <option>Siphon deep</option>
+                </select>
+                <span class="sp-field__hint">Balanced suits most writing tasks.</span>
+              </div>
+              <div class="sp-field sp-field--invalid">
+                <label class="sp-field__label" for="demo-email">Work email</label>
+                <input class="sp-input" id="demo-email" type="email" value="not-an-email" aria-invalid="true" aria-describedby="demo-email-error">
+                <span class="sp-field__error" id="demo-email-error">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><path d="M12 16h.01"/></svg>
+                  Enter an email address like name@studio.com.
+                </span>
+              </div>
+              <div class="sp-field">
+                <label class="sp-field__label" for="demo-disabled">Workspace</label>
+                <input class="sp-input" id="demo-disabled" type="text" value="Siphon Studio" disabled>
+                <span class="sp-field__hint">Managed by your team plan.</span>
+              </div>
+              <div class="sp-field ds-span-all">
+                <label class="sp-field__label" for="demo-brief">Brief</label>
+                <textarea class="sp-textarea" id="demo-brief" placeholder="What are you building?"></textarea>
+                <span class="sp-field__hint">A sentence or two is enough to start.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-group">
+          <div class="ds-group__head">
+            <h3 class="sp-text-subheading">Selection controls</h3>
+            <p>Checkbox, radio and switch share one focus ring and one accent: black in light, white in dark.</p>
+          </div>
+          <div class="ds-demo">
+            <div class="ds-row" style="gap: 2rem; align-items: flex-start;">
+              <div class="ds-col">
+                <label class="sp-check"><input type="checkbox" checked> <span>Auto-save drafts</span></label>
+                <label class="sp-check"><input type="checkbox"> <span>Email me a weekly summary</span></label>
+                <label class="sp-check"><input type="checkbox" disabled> <span>Invite-only workspace</span></label>
+              </div>
+              <div class="ds-col">
+                <label class="sp-check sp-radio"><input type="radio" name="demo-plan" checked> <span>Starter</span></label>
+                <label class="sp-check sp-radio"><input type="radio" name="demo-plan"> <span>Studio</span></label>
+                <label class="sp-check sp-radio"><input type="radio" name="demo-plan"> <span>Team</span></label>
+              </div>
+              <div class="ds-col">
+                <label class="sp-check"><input class="sp-switch" type="checkbox" role="switch" checked> <span>Show suggestions</span></label>
+                <label class="sp-check"><input class="sp-switch" type="checkbox" role="switch"> <span>Compact view</span></label>
+                <label class="sp-check"><input class="sp-switch" type="checkbox" role="switch" disabled> <span>Beta features</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-group">
+          <div class="ds-group__head">
+            <h3 class="sp-text-subheading">Badges and avatars</h3>
+            <p>Badges name a state with words or a dot. Avatars are circular; the inverse avatar carries the brand mark.</p>
+          </div>
+          <div class="ds-demo">
+            <div class="ds-row">
+              <span class="sp-badge">Draft</span>
+              <span class="sp-badge sp-badge--solid">Live</span>
+              <span class="sp-badge sp-badge--outline">v1.0</span>
+              <span class="sp-badge sp-badge--dot">Synced</span>
+            </div>
+            <div class="ds-row">
+              <span class="sp-avatar sp-avatar--sm">DM</span>
+              <span class="sp-avatar">SB</span>
+              <span class="sp-avatar sp-avatar--inverse">SP</span>
+              <span class="sp-avatar sp-avatar--lg">AL</span>
+              <img class="sp-avatar sp-avatar--xl" src="../04_Social/avatar-light-400.png" alt="Siphon brand avatar" width="400" height="400">
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-group">
+          <div class="ds-group__head">
+            <h3 class="sp-text-subheading">Cards</h3>
+            <p>28 px corners. The inverse card is for brand moments and emphasis, not for dense data.</p>
+          </div>
+          <div class="ds-grid ds-grid--2" style="margin-bottom: 0;">
+            <article class="sp-card">
+              <div class="sp-card__header">
+                <div>
+                  <h4 class="sp-card__title">Weekly summary</h4>
+                  <p class="sp-card__description">Draft · edited 2 minutes ago</p>
+                </div>
+                <span class="sp-badge">Draft</span>
+              </div>
+              <p class="sp-text-secondary">Siphon grouped 34 notes into five themes and flagged one open question.</p>
+              <div class="sp-card__footer">
+                <button class="sp-btn sp-btn--ghost sp-btn--sm" type="button">Dismiss</button>
+                <button class="sp-btn sp-btn--primary sp-btn--sm" type="button">Publish</button>
+              </div>
+            </article>
+            <article class="sp-card sp-card--inverse">
+              <div class="sp-card__header">
+                <div>
+                  <h4 class="sp-card__title">Siphon Pro</h4>
+                  <p class="sp-card__description">Unlimited projects and deeper thinking.</p>
+                </div>
+                <span class="sp-badge">New</span>
+              </div>
+              <p class="sp-text-secondary">Explore longer threads and keep every idea in one place.</p>
+              <div class="sp-card__footer">
+                <button class="sp-btn sp-btn--secondary sp-btn--sm" type="button">Compare plans</button>
+                <button class="sp-btn sp-btn--primary sp-btn--sm" type="button">Upgrade</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="ds-group">
+          <div class="ds-group__head">
+            <h3 class="sp-text-subheading">Alerts</h3>
+            <p>No color coding. Emphasis comes from an icon, a title and border weight.</p>
+          </div>
+          <div class="ds-demo">
+            <div class="sp-alert" role="status">
+              <svg class="sp-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+              <div class="sp-alert__content">
+                <p class="sp-alert__title">Sync complete</p>
+                <p class="sp-alert__body">All 24 files are up to date across your devices.</p>
+              </div>
+            </div>
+            <div class="sp-alert sp-alert--strong" role="alert">
+              <svg class="sp-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3.5 19.5h17L12 4Z"/><path d="M12 10v4.5"/><path d="M12 17h.01"/></svg>
+              <div class="sp-alert__content">
+                <p class="sp-alert__title">Action needed</p>
+                <p class="sp-alert__body">This share link expires in 24 hours. Create a new link to keep access.</p>
+              </div>
+            </div>
+            <div class="sp-alert sp-alert--inverse" role="status">
+              <svg class="sp-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 5.2 5.2 1.9-5.2 1.9L12 17.7l-1.9-5.2L4.9 10.6l5.2-1.9L12 3.5Z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z"/></svg>
+              <div class="sp-alert__content">
+                <p class="sp-alert__title">New model available</p>
+                <p class="sp-alert__body">Siphon deep now handles longer documents. Switch any time.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-group">
+          <div class="ds-group__head">
+            <h3 class="sp-text-subheading">Tabs</h3>
+            <p>Pill tablist with a solid active tab. Arrow keys move between tabs.</p>
+          </div>
+          <div class="ds-demo">
+            <div class="sp-tabs ds-tabs-demo">
+              <div class="sp-tablist" role="tablist" aria-label="Example tabs">
+                <button class="sp-tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">Overview</button>
+                <button class="sp-tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Usage</button>
+                <button class="sp-tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Accessibility</button>
+              </div>
+              <div class="sp-tabpanel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+                <p>Siphon pulls scattered notes into one place. Each project keeps its sources, drafts and decisions together.</p>
+              </div>
+              <div class="sp-tabpanel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
+                <p>Use the panel for one job at a time. Keep tab labels to one or two words and never hide the only route to a task.</p>
+              </div>
+              <div class="sp-tabpanel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>
+                <p>The tablist uses <code>aria-selected</code> and arrow-key navigation. The active tab is black on white in light theme and white on black in dark theme.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-group">
+          <div class="ds-group__head">
+            <h3 class="sp-text-subheading">Dialog</h3>
+            <p>Native <code>&lt;dialog&gt;</code> with a soft backdrop. Escape closes it.</p>
+          </div>
+          <div class="ds-demo">
+            <div class="ds-row">
+              <button class="sp-btn sp-btn--secondary" type="button" data-dialog-open="demo-dialog">Open dialog</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-group">
+          <div class="ds-group__head">
+            <h3 class="sp-text-subheading">Loading states</h3>
+            <p>Skeleton blocks use the 2 s shimmer and hold a flat fill under reduced motion.</p>
+          </div>
+          <div class="ds-demo">
+            <div class="ds-grid ds-grid--2" style="margin-bottom: 0;">
+              <div class="sp-card ds-skeleton-card" aria-hidden="true">
+                <div class="ds-skeleton-head">
+                  <div class="sp-skeleton sp-skeleton--circle" style="width: 2.5rem;"></div>
+                  <div class="sp-skeleton sp-skeleton--text" style="flex: 1;"></div>
+                </div>
+                <div class="sp-skeleton sp-skeleton--text" style="width: 92%;"></div>
+                <div class="sp-skeleton sp-skeleton--text" style="width: 78%;"></div>
+                <div class="sp-skeleton sp-skeleton--block" style="height: 5rem;"></div>
+              </div>
+              <div class="sp-card ds-skeleton-card">
+                <p class="sp-text-caption sp-text-tertiary" style="margin: 0;">Skeleton primitives</p>
+                <div class="sp-skeleton sp-skeleton--text" style="width: 85%;"></div>
+                <div class="sp-skeleton sp-skeleton--text" style="width: 60%;"></div>
+                <div class="sp-skeleton sp-skeleton--block" style="height: 4rem;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ASSETS ============================== -->
+    <section class="ds-section" id="assets">
+      <div class="sp-container">
+        <div class="ds-section__head">
+          <p class="sp-eyebrow sp-text-tertiary">Assets</p>
+          <h2>Brand asset index</h2>
+          <p>Everything in the kit, ready to drop in. Link directly to the SVG and PNG folders. Never redraw, re-space or recolor the logo.</p>
+        </div>
+
+        <div class="ds-table-wrap">
+          <table class="ds-table">
+            <thead>
+              <tr><th scope="col">Folder</th><th scope="col">Contents</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>01_Logo</code></td><td>SVG mark, wordmark, horizontal and stacked lockups in black and white. Transparent PNGs up to 2400 px, plus on-black and on-white versions.</td></tr>
+              <tr><td><code>02_App_Icon</code></td><td>Dark and light app icons from 64 to 1024 px, plus square unrounded 1024 px files for app stores.</td></tr>
+              <tr><td><code>03_Favicon</code></td><td><code>favicon.svg</code>, <code>favicon.ico</code>, PNG sizes 16–512, <code>apple-touch-icon.png</code> and a ready <code>head-snippet.html</code>.</td></tr>
+              <tr><td><code>04_Social</code></td><td>Dark and light avatars (400 × 400, safe inside a circle), Open Graph image (1200 × 630), X header (1500 × 500), LinkedIn banner (1584 × 396).</td></tr>
+              <tr><td><code>05_Color</code></td><td>Brand palette: <code>colors.css</code> and <code>tokens.json</code>.</td></tr>
+              <tr><td><code>06_Fonts</code></td><td>Self-hosted Audiowide and DM Sans woff2 files, <code>fonts.css</code> and SIL OFL licences.</td></tr>
+              <tr><td><code>07_Motion</code></td><td>Lottie JSON, animated SVG and GIF for the loader and AI thinking states, static SVG fallbacks for reduced motion, plus <code>siphon-motion-demo.html</code>.</td></tr>
+              <tr><td><code>08_Design_System</code></td><td>This page, <code>tokens.json</code> → <code>tokens.css</code> build, <code>base.css</code>, <code>motion.css</code>, <code>components.css</code> and the README.</td></tr>
+              <tr><td><code>Siphon_Brand_Guidelines.pdf</code></td><td>The source brand guidelines, version 1.0, December 2026.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ds-subhead">
+          <h3 class="sp-text-subheading">Quick start</h3>
+          <p>Import order matters: fonts, tokens, base, motion, components.</p>
+        </div>
+        <div class="ds-snippets">
+          <pre><code>&lt;link rel="stylesheet" href="06_Fonts/fonts.css"&gt;
+&lt;link rel="stylesheet" href="08_Design_System/tokens.css"&gt;
+&lt;link rel="stylesheet" href="08_Design_System/base.css"&gt;
+&lt;link rel="stylesheet" href="08_Design_System/motion.css"&gt;
+&lt;link rel="stylesheet" href="08_Design_System/components.css"&gt;</code></pre>
+          <pre><code>&lt;!-- 03_Favicon/head-snippet.html --&gt;
+&lt;link rel="icon" href="/favicon.svg" type="image/svg+xml"&gt;
+&lt;link rel="icon" href="/favicon.ico" sizes="48x48"&gt;
+&lt;link rel="apple-touch-icon" href="/apple-touch-icon.png"&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ds-footer">
+    <div class="sp-container ds-footer__inner">
+      <img class="ds-theme-mark" src="../01_Logo/SVG/siphon-lockup-horizontal-black.svg" alt="Siphon" width="842" height="248">
+      <p>Siphon Design System · Version 1.0 · December 2026 · Based on <a href="../Siphon_Brand_Guidelines.pdf">Siphon Brand Guidelines 1.0</a></p>
+    </div>
+  </footer>
+
+  <dialog class="sp-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
+    <div class="sp-dialog__header">
+      <h2 class="sp-dialog__title" id="demo-dialog-title">Rename project</h2>
+      <button class="sp-btn sp-btn--ghost sp-btn--sm sp-btn--icon" type="button" data-dialog-close aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="sp-dialog__body ds-dialog-form">
+      <p>Names can be changed at any time. Your share links stay the same.</p>
+      <div class="sp-field">
+        <label class="sp-field__label" for="dialog-name">Project name</label>
+        <input class="sp-input" id="dialog-name" type="text" value="Untitled project">
+      </div>
+    </div>
+    <div class="sp-dialog__footer">
+      <button class="sp-btn sp-btn--ghost" type="button" data-dialog-close>Cancel</button>
+      <button class="sp-btn sp-btn--primary" type="button" data-dialog-close>Save name</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var media = window.matchMedia('(prefers-color-scheme: dark)');
+      var toggle = document.getElementById('theme-toggle');
+      var label = document.getElementById('theme-label');
+
+      function isDark() {
+        var attr = root.getAttribute('data-theme');
+        return attr ? attr === 'dark' : media.matches;
+      }
+
+      function updateLabel() {
+        label.textContent = isDark() ? 'Light' : 'Dark';
+        toggle.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+
+      toggle.addEventListener('click', function () {
+        root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+        updateLabel();
+      });
+      media.addEventListener('change', updateLabel);
+      updateLabel();
+
+      // Tabs: click, arrow keys, Home and End.
+      document.querySelectorAll('.ds-tabs-demo').forEach(function (wrap) {
+        var tabs = Array.prototype.slice.call(wrap.querySelectorAll('[role="tab"]'));
+        var panels = tabs.map(function (tab) {
+          return document.getElementById(tab.getAttribute('aria-controls'));
+        });
+
+        function select(index, focus) {
+          tabs.forEach(function (tab, i) {
+            var active = i === index;
+            tab.setAttribute('aria-selected', active ? 'true' : 'false');
+            tab.tabIndex = active ? 0 : -1;
+            panels[i].hidden = !active;
+          });
+          if (focus) tabs[index].focus();
+        }
+
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(i, false); });
+          tab.addEventListener('keydown', function (event) {
+            var next = null;
+            if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+            else if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+            else if (event.key === 'Home') next = 0;
+            else if (event.key === 'End') next = tabs.length - 1;
+            if (next !== null) {
+              event.preventDefault();
+              select(next, true);
+            }
+          });
+        });
+      });
+
+      // Dialog: open from any trigger, close from buttons, backdrop click or Escape.
+      document.querySelectorAll('[data-dialog-open]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var dialog = document.getElementById(button.getAttribute('data-dialog-open'));
+          if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+        });
+      });
+
+      document.querySelectorAll('dialog.sp-dialog').forEach(function (dialog) {
+        dialog.querySelectorAll('[data-dialog-close]').forEach(function (button) {
+          button.addEventListener('click', function () { dialog.close(); });
+        });
+        dialog.addEventListener('click', function (event) {
+          if (event.target === dialog) dialog.close();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

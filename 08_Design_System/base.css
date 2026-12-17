@@ -1,0 +1,320 @@
+/* Siphon base — reset, typography, accessibility helpers.
+   Import order: fonts.css -> tokens.css -> base.css -> motion.css -> components.css */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--sp-bg);
+  color: var(--sp-text);
+  font-family: var(--sp-font-sans);
+  font-size: var(--sp-text-body);
+  line-height: var(--sp-leading-body);
+  font-weight: var(--sp-font-weight-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Headings (DM Sans; Audiowide is reserved for .sp-text-brand) ---------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--sp-text);
+  font-family: var(--sp-font-sans);
+  font-weight: var(--sp-font-weight-semibold);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--sp-text-display);
+  line-height: var(--sp-leading-display);
+  font-weight: var(--sp-font-weight-bold);
+  letter-spacing: var(--sp-tracking-display);
+}
+
+h2 {
+  font-size: var(--sp-text-heading);
+  line-height: var(--sp-leading-heading);
+  letter-spacing: var(--sp-tracking-heading);
+}
+
+h3 {
+  font-size: var(--sp-text-subheading);
+  line-height: var(--sp-leading-subheading);
+  letter-spacing: var(--sp-tracking-subheading);
+}
+
+h4,
+h5,
+h6 {
+  font-size: var(--sp-text-body);
+  line-height: var(--sp-leading-body);
+}
+
+@media (max-width: 39.9375rem) {
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.075;
+  }
+}
+
+/* ---------- Text elements ---------- */
+
+p {
+  margin: 0 0 var(--sp-space-4);
+  max-width: var(--sp-measure);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+strong,
+b {
+  font-weight: var(--sp-font-weight-semibold);
+}
+
+small {
+  font-size: var(--sp-text-caption);
+  line-height: var(--sp-leading-caption);
+  letter-spacing: var(--sp-tracking-caption);
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness var(--sp-duration-fast) var(--sp-ease-out);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+ul,
+ol {
+  margin: 0 0 var(--sp-space-4);
+  padding-left: 1.25rem;
+}
+
+li + li {
+  margin-top: var(--sp-space-1);
+}
+
+img,
+picture,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+svg {
+  max-width: 100%;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--sp-font-mono);
+  font-size: 0.875em;
+}
+
+code {
+  padding: 0.15em 0.4em;
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius-xs);
+  background: var(--sp-surface-subtle);
+}
+
+pre {
+  margin: 0 0 var(--sp-space-4);
+  padding: var(--sp-space-4) var(--sp-space-5);
+  overflow: auto;
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius-lg);
+  background: var(--sp-surface-subtle);
+  line-height: 1.6;
+}
+
+pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+
+hr {
+  border: 0;
+  border-top: var(--sp-border-width) solid var(--sp-border);
+  margin: var(--sp-space-6) 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+}
+
+::selection {
+  background: var(--sp-selection-bg);
+  color: var(--sp-selection-fg);
+}
+
+:focus-visible {
+  outline: var(--sp-focus-width) solid var(--sp-focus-ring);
+  outline-offset: var(--sp-focus-offset);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Type scale utilities ---------- */
+
+.sp-text-display {
+  font-family: var(--sp-font-sans);
+  font-size: var(--sp-text-display);
+  line-height: var(--sp-leading-display);
+  font-weight: var(--sp-font-weight-bold);
+  letter-spacing: var(--sp-tracking-display);
+}
+
+.sp-text-brand {
+  font-family: var(--sp-font-brand);
+  font-size: var(--sp-text-display);
+  line-height: var(--sp-leading-display);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.sp-text-heading {
+  font-family: var(--sp-font-sans);
+  font-size: var(--sp-text-heading);
+  line-height: var(--sp-leading-heading);
+  font-weight: var(--sp-font-weight-semibold);
+  letter-spacing: var(--sp-tracking-heading);
+}
+
+.sp-text-subheading {
+  font-family: var(--sp-font-sans);
+  font-size: var(--sp-text-subheading);
+  line-height: var(--sp-leading-subheading);
+  font-weight: var(--sp-font-weight-semibold);
+  letter-spacing: var(--sp-tracking-subheading);
+}
+
+.sp-text-body {
+  font-family: var(--sp-font-sans);
+  font-size: var(--sp-text-body);
+  line-height: var(--sp-leading-body);
+}
+
+.sp-text-caption {
+  font-family: var(--sp-font-sans);
+  font-size: var(--sp-text-caption);
+  line-height: var(--sp-leading-caption);
+  letter-spacing: var(--sp-tracking-caption);
+}
+
+.sp-eyebrow {
+  font-size: var(--sp-text-caption);
+  line-height: var(--sp-leading-caption);
+  font-weight: var(--sp-font-weight-medium);
+  letter-spacing: var(--sp-tracking-caps);
+  text-transform: uppercase;
+}
+
+.sp-text-secondary {
+  color: var(--sp-text-secondary);
+}
+
+.sp-text-tertiary {
+  color: var(--sp-text-tertiary);
+}
+
+/* ---------- Layout and accessibility helpers ---------- */
+
+.sp-container {
+  width: 100%;
+  max-width: var(--sp-container);
+  margin-inline: auto;
+  padding-inline: var(--sp-gutter);
+}
+
+.sp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Remaps semantic tokens for use on the inverse surface (black in light theme,
+   white in dark theme). Pair with .sp-card--inverse or .sp-alert--inverse,
+   or a custom panel that paints background: var(--sp-surface-inverse). */
+.sp-on-inverse,
+.sp-card--inverse,
+.sp-alert--inverse {
+  --sp-text: var(--sp-text-inverse);
+  --sp-text-secondary: var(--sp-text-inverse-muted);
+  --sp-text-tertiary: var(--sp-text-inverse-muted);
+  --sp-border: var(--sp-border-inverse);
+  --sp-border-strong: var(--sp-border-inverse);
+  --sp-surface-subtle: var(--sp-border-inverse);
+  --sp-surface-strong: var(--sp-border-inverse);
+  --sp-primary: var(--sp-primary-inverse);
+  --sp-primary-hover: var(--sp-primary-inverse-hover);
+  --sp-primary-active: var(--sp-primary-inverse-active);
+  --sp-primary-fg: var(--sp-primary-inverse-fg);
+  --sp-focus-ring: var(--sp-text-inverse);
+  --sp-control-bg: transparent;
+  --sp-control-bg-hover: var(--sp-border-inverse);
+  --sp-control-border: var(--sp-border-inverse);
+  color: var(--sp-text);
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

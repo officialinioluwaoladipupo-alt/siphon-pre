@@ -1,0 +1,101 @@
+/* Siphon motion — CSS keyframes and small motion helpers.
+   Durations and easings come from tokens.css. The full gooey SVG animations
+   live in 07_Motion; these are the lightweight CSS pieces for product UI. */
+
+@keyframes sp-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes sp-typing-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.45;
+  }
+  25% {
+    transform: translateY(-0.25rem) scale(1.2);
+    opacity: 1;
+  }
+}
+
+@keyframes sp-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Inline chat typing indicator (three drops, 1.2 s loop) */
+.sp-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.5rem;
+}
+
+.sp-typing__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  animation: sp-typing-dot var(--sp-duration-typing) var(--sp-ease-out) infinite;
+}
+
+.sp-typing__dot:nth-child(2) {
+  animation-delay: -0.2s;
+}
+
+.sp-typing__dot:nth-child(3) {
+  animation-delay: -0.4s;
+}
+
+/* Shimmer label for "Thinking…" text */
+.sp-shimmer-text {
+  background: linear-gradient(
+      90deg,
+      var(--sp-text-tertiary) 30%,
+      var(--sp-text) 50%,
+      var(--sp-text-tertiary) 70%
+    )
+    0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sp-shimmer var(--sp-duration-shimmer) var(--sp-ease-linear) infinite;
+}
+
+/* Short overshoot reveal for small elements */
+.sp-pop {
+  animation: sp-dialog-in var(--sp-duration-slow) var(--sp-ease-spring) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-typing__dot {
+    animation: none;
+    opacity: 0.7;
+    transform: none;
+  }
+
+  .sp-shimmer-text {
+    animation: none;
+    background: none;
+    color: var(--sp-text-secondary);
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .sp-skeleton {
+    animation: none;
+    background: var(--sp-skeleton-base);
+  }
+
+  .sp-pop {
+    animation: none;
+  }
+}
