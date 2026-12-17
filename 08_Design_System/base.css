@@ -279,8 +279,8 @@ td {
   border: 0;
 }
 
-/* Remaps semantic tokens for use on the inverse surface (black in light theme,
-   white in dark theme). Pair with .sp-card--inverse or .sp-alert--inverse,
+/* Remaps semantic tokens for use on the inverse surface (soft charcoal #141416 in light theme,
+   soft off-white #F4F4F5 in dark theme). Pair with .sp-card--inverse or .sp-alert--inverse,
    or a custom panel that paints background: var(--sp-surface-inverse). */
 .sp-on-inverse,
 .sp-card--inverse,

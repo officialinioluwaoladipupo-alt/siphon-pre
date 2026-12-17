@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head', { meta: { title: 'Page not found — Siphon', description: 'The requested Siphon page could not be found.' }, og: false, pageCss: '/css/pitch.css' }) %>
+</head>
+<body>
+  <main class="sp-container" style="min-height: 100vh; display: grid; place-items: center; padding-block: 4rem;">
+    <article class="sp-card" style="max-width: 30rem; width: 100%;">
+      <p class="sp-eyebrow sp-text-tertiary">404 · Not found</p>
+      <h1 class="sp-text-heading" style="margin: var(--sp-space-3) 0 var(--sp-space-4);">This page does not exist.</h1>
+      <p class="sp-text-secondary" style="margin-bottom: var(--sp-space-6);">Return to the Siphon pre-seed pitch or browse the design system.</p>
+      <div class="pt-actions">
+        <a class="sp-btn sp-btn--primary" href="/">Go to pitch</a>
+        <a class="sp-btn sp-btn--secondary" href="/design-system">Design system</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
